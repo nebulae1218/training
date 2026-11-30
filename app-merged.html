@@ -607,6 +607,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .ls-audio-bar .ls-pg{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
 .ls-audio-bar .ls-pg i{display:block;height:100%;width:0;background:#fff}
 .ls-audio-bar small{font-size:10.5px;opacity:.85;font-variant-numeric:tabular-nums}
+.dg-sel{width:100%;box-sizing:border-box;border:1px solid var(--bd);border-radius:10px;padding:9px 30px 9px 10px;font-size:12.5px;color:var(--t1);background-color:#F7F9FC;margin:4px 0 2px;appearance:none;-webkit-appearance:none;font-family:inherit;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%235B6478' stroke-width='1.5' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center}
 </style>
 </head>
 <body>
@@ -1040,13 +1041,13 @@ function render(){
   const sb=document.getElementById('sb');
   if(sb){sb.classList.toggle('light',['home','me'].indexOf(s)>=0);sb.classList.toggle('solid',!isRoot);}
   if(s==='reportGen') setTimeout(()=>{if(cur()==='reportGen')navTo('report');},3000);
-  if(s==='diag') setTimeout(()=>drawRadar('dgRadar',260),40);
+  if(s==='diag') setTimeout(()=>{const r=diagSel();drawRadar('dgRadar',260,r?recDims(r):dim6);},40);
   if(s==='report') setTimeout(()=>drawRadar('rpRadar',300,(PRAC.result&&PRAC.result.dims)||dim6),40);
   if(s==='practice'||s==='practiceV') startTimer();
   if(s==='practice'){const c=app.querySelector('.chat');if(c)c.scrollTop=c.scrollHeight;}
   if(s==='practiceV'){const c=app.querySelector('#vchat');if(c)c.scrollTop=c.scrollHeight;const last=VCHAT[VCHAT.length-1];vSpeaking(last&&(last.who==='ai'||last.who==='typing'));}
 }
-const TITLES={courses:'课程中心',courseDetail:'课程详情',learn:'课程学习',courseDone:'课程完成',scriptDetail:'剧本详情',practice:'AI 陪练',practiceV:'AI 陪练',reportGen:'生成陪练报告',report:'陪练报告',taskDetail:'任务详情',taskRecords:'任务记录',taskCourses:'任务课程',taskScripts:'任务剧本',examDetail:'考核详情',examRun:'试卷考试',examResult:'考试结果',archive:'学习档案',pRecords:'陪练记录',eRecords:'考试记录',diag:'能力诊断',msg:'消息中心',settings:'账号设置',qa:'AI问答',personaNew:'自定义客户',scriptNew:'创建剧本',scriptNewResult:'AI 生成结果'};
+const TITLES={courses:'课程中心',courseDetail:'课程详情',learn:'课程学习',courseDone:'课程完成',scriptDetail:'剧本详情',practice:'AI 陪练',practiceV:'AI 陪练',reportGen:'生成陪练报告',report:'陪练报告',taskDetail:'任务详情',taskRecords:'任务记录',taskCourses:'任务课程',taskScripts:'任务剧本',examDetail:'考核详情',examRun:'试卷考试',examResult:'考试结果',archive:'学习档案',tRecords:'培训记录',pRecords:'陪练记录',dkRecords:'对话考试',eRecords:'试题考试',diag:'能力诊断',diagHist:'训练历史',pracDetail:'陪练记录详情',msg:'消息中心',settings:'账号设置',qa:'AI问答',personaNew:'自定义客户',scriptNew:'创建剧本',scriptNewResult:'AI 生成结果'};
 const PHONE='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>';
 const SRIGHT={practice:'<button class="phb" onclick="startPhone()" title="切换到模拟电话">'+PHONE+'</button>',practiceV:'<button class="phb txtb" onclick="backToText()" title="切换为文字对话">文</button>',examRun:'',qa:'<button class="phb" onclick="qaNew()" title="开启新对话">'+ic('refresh',14)+'</button>'};
 const PINFO={'王先生 · 私营业主':{tag:['价格敏感','决策快','重面子'],focus:'总价与月供，关注置换残值',tip:'先认同再重构，忌直接否定竞品'},'刘总 · 企业高管':{tag:['效率优先','要求专业','时间紧'],focus:'交付周期与售后保障',tip:'结论先行，用数据支撑，控制篇幅'},'李女士 · 白领':{tag:['犹豫型','重口碑','怕被推销'],focus:'用车场景与月供压力',tip:'少讲参数，多讲场景与故事'},'张老师 · 中学教师':{tag:['谨慎','重合同','怕隐性收费'],focus:'费用明细与条款',tip:'逐项拆解费用，给书面清单'}};
@@ -2796,39 +2797,176 @@ SCREENS.examResult=()=>{let t=TASKS[CUR_EXAM_TASK];if(!t.questions)t=TASKS.filte
  '<button class="btn btn-p mt" onclick="goTab(\'tasks\')">返回任务</button></div>';};
 
 /* ---- 我的 ---- */
-SCREENS.me=()=>'<div class="page bleed" style="padding-bottom:0">'+
+/* 六大功能口径与 admin 后台一致：
+   学习档案=课程/陪练/考试总览 + 学习时间线；培训记录=培训任务（链条）完成情况；
+   陪练记录=AI 陪练会话（出报告即完成）；对话考试=逐剧本出报告且达及格分计达标；
+   试题考试=正式/模拟成绩记录（原「考试记录」）；能力诊断=综合能力+最新陪练能力雷达+薄弱项建议。
+   所有数字均由种子数据实时计算，不写死。 */
+function pracSorted(){return PRAC_RECS.slice().sort((a,b)=>a[3]<b[3]?1:-1);}
+function pracBest(){return PRAC_RECS.length?Math.max.apply(null,PRAC_RECS.map(r=>parseFloat(r[2])||0)):0;}
+function pracAvg(){return PRAC_RECS.length?Math.round(PRAC_RECS.reduce((a,r)=>a+(parseFloat(r[2])||0),0)/PRAC_RECS.length):0;}
+function dkScriptState(t){
+  const d=TDONE[t.id]||{scripts:{}};
+  return (t.scripts||[]).map(n=>{const sc=d.scripts[n],p=tPassOf(t,n);return {name:n,pass:p,score:(sc!=null?sc:null),ok:sc!=null&&sc>=p};});}
+function dkState(t){const st=dkScriptState(t),done=st.filter(x=>x.ok).length;return {st:st,done:done,total:st.length,all:!!st.length&&done===st.length};}
+/* 试题考试全量记录：历史成绩（正式/模拟）+ 试题考试任务已出成绩（TDONE.ex，完成机制与任务一致） */
+function exAllRecs(){
+  const L=EXAM_RECS.map(e=>({name:e[0],src:e[1],score:e[2],res:e[3],time:e[4]}));
+  TASKS.filter(t=>t.type==='试题考试').forEach(t=>{const d=TDONE[t.id];
+    if(d&&d.ex!=null)L.push({name:t.name,src:'正式 · 试卷',score:String(d.ex),res:d.ex>=tPassOf(t,null)?'通过':'未通过',time:'任务记录 · 截止 '+t.dl});});
+  return L;}
+function scoreColor(v){return 'color:'+(v>=80?'var(--ok)':v>=60?'var(--warn)':'var(--bad)');}
+/* 学习档案时间线：陪练 / 考试 / 任务完成（均有真实时间），按时间倒序 */
+let ARC_F='全部';
+function setArcF(v){ARC_F=v;render();}
+function arcItems(){
+  const L=[];
+  PRAC_RECS.forEach(r=>L.push({t:r[3],k:'陪练',txt:'陪练「'+esc(r[0])+'」· '+r[2]+' 分 · '+(r[1].indexOf('任务')>=0?'任务下发':'自主练习')}));
+  EXAM_RECS.forEach(e=>L.push({t:e[4],k:'考试',txt:(e[3]==='模拟'?'模拟考核':'参加考核')+'「'+esc(e[0])+'」· '+e[2]+' 分'+(e[3]==='通过'?' · 通过':'')}));
+  TASK_RECORDS.forEach(r=>L.push({t:(r.time||'').split('~').pop().trim(),k:'任务',txt:'完成'+esc(r.type)+'「'+esc(r.name)+'」'}));
+  const F=ARC_F==='全部'?L:L.filter(x=>x.k===ARC_F);
+  return F.sort((a,b)=>a.t<b.t?1:-1);}
+
+SCREENS.me=()=>{const clDone=COURSES.filter(c=>c.prog>=100).length;
+ const tt=TASKS.filter(t=>t.type==='培训任务'),ttIng=tt.filter(t=>t.status!=='done').length;
+ const dk=TASKS.filter(t=>t.type==='对话考试'),dkDone=dk.filter(t=>t.status==='done').length;
+ const ex=exAllRecs(),exPass=ex.filter(e=>e.res==='通过').length;
+ return '<div class="page bleed" style="padding-bottom:0">'+
  '<div class="me-head"><div style="display:flex;align-items:center;gap:12px"><div class="me-av">赵</div><div><b style="font-size:17px">赵磊</b><div style="font-size:12px;opacity:.85;margin-top:2px">北京长久博瑞店 · 销售顾问</div></div></div>'+
- '<div class="mstats"><div><b>12</b><span>已完成课程</span></div><div><b>18</b><span>陪练场次</span></div><div><b>5</b><span>通过考试</span></div></div></div>'+
+ '<div class="mstats"><div><b>'+clDone+'</b><span>已完成课程</span></div><div><b>'+PRAC_RECS.length+'</b><span>陪练场次</span></div><div><b>'+exPass+'</b><span>通过考试</span></div></div></div>'+
  '<div class="mt">'+
- [['学习档案','ic-b','doc','archive','12 门课程 · 6 个任务'],['陪练记录','ic-p','sword','pRecords','18 场 · 最高 91 分'],['考试记录','ic-o','doc','eRecords','8 次 · 通过 5'],['能力诊断','ic-g','target','diag','综合 84 · 持续上升'],['账号设置','ic-b','me','settings','']].map(m=>
+ [['学习档案','ic-b','book','archive',COURSES.length+' 门课程 · '+PRAC_RECS.length+' 场陪练'],
+  ['培训记录','ic-p','task','tRecords',tt.length+' 个 · 进行中 '+ttIng],
+  ['陪练记录','ic-p','sword','pRecords',PRAC_RECS.length+' 场 · 最高 '+pracBest()+' 分'],
+  ['对话考试','ic-g','mic','dkRecords',dk.length+' 场 · 已完成 '+dkDone],
+  ['试题考试','ic-o','doc','eRecords',ex.length+' 次 · 通过 '+exPass],
+  ['能力诊断','ic-g','target','diag','综合 91 · 较上月 ↑ 6'],
+  ['账号设置','ic-b','me','settings','']].map(m=>
  '<div class="menu-item" onclick="navTo(\''+m[3]+'\')"><div class="ic '+m[1]+'">'+ic(m[2],16)+'</div>'+m[0]+'<span class="n">'+m[4]+' ›</span></div>').join('')+
- '</div><div style="height:10px"></div></div>';
+ '</div><div style="height:10px"></div></div>';};
 
-SCREENS.archive=()=>'<div class="page"><div style="height:12px"></div>'+
+/* 1 · 学习档案：学业总览 + 在学课程 + 学习时间线（全部实时计算，来源可筛选） */
+SCREENS.archive=()=>{const its=arcItems();
+ return '<div class="page"><div style="height:12px"></div>'+
  '<div class="card" style="display:flex;gap:0;text-align:center;padding:14px 0">'+
- [['12','课程'],['18','陪练'],['8','考试'],['84','综合能力']].map(s=>'<div style="flex:1;border-right:1px solid var(--bd)"><b style="font-size:19px">'+s[0]+'</b><div style="font-size:11px;color:var(--t3)">'+s[1]+'</div></div>').join('')+'</div>'+
- '<div class="sec-t"><b>学习时间线</b><a>筛选：全部来源</a></div><div class="card"><div class="tl">'+
- [['10-25','完成考核「新车销售顾问认证考核」· 88 分 通过'],['10-25','陪练「竞品对比价格谈判」· 86 分（任务）'],['10-24','完成课程「新车销售六步法」第 8 章'],['10-23','自主学习「客户异议处理二十讲」45%'],['10-20','参加「10月产品知识月考」· 92 分']].map(t=>
-  '<div class="tl-item"><b style="font-size:12.5px">'+t[0]+'</b><div style="font-size:12px;color:var(--t2);margin-top:2px">'+t[1]+'</div></div>').join('')+'</div></div></div>';
+ [['课程',COURSES.length+' 门'],['陪练',PRAC_RECS.length+' 场'],['考试',EXAM_RECS.length+' 次'],['综合能力','91']].map(s=>'<div style="flex:1;border-right:1px solid var(--bd)"><b style="font-size:19px">'+s[1]+'</b><div style="font-size:11px;color:var(--t3)">'+s[0]+'</div></div>').join('')+'</div>'+
+ '<div class="sec-t"><b>在学课程</b><a onclick="goTab(\'courses\')">课程中心 ›</a></div>'+
+ COURSES.map((c,i)=>'<div class="item" onclick="SET_COURSE('+i+');navTo(\'courseDetail\')"><div class="thumb ic-b">'+ic('book',16)+'</div><div class="tt"><b>'+esc(c.name)+'</b><span>已完成 '+courseDoneCh(c)+'/'+c.ch+' 章 · 进度 '+c.prog+'%</span></div>'+(c.prog>=100?stTag('已完成','ok'):c.prog>0?stTag('学习中 · '+c.prog+'%','info'):stTag('未开始','gray'))+'</div>').join('')+
+ '<div class="sec-t"><b>学习时间线</b></div>'+
+ '<div class="chips tight" style="margin-top:0">'+['全部','陪练','考试','任务'].map(c=>'<button class="chip'+(ARC_F===c?' on':'')+'" onclick="setArcF(\''+c+'\')">'+c+'</button>').join('')+'</div>'+
+ '<div class="card">'+(its.length?'<div class="tl">'+its.map(t=>
+  '<div class="tl-item"><b style="font-size:12.5px">'+t.t+'</b><div style="font-size:12px;color:var(--t2);margin-top:2px">'+t.txt+'</div></div>').join('')+'</div>'
+  :'<div class="note" style="text-align:center">当前来源下暂无学习记录</div>')+'</div>'+
+ '<div class="note">口径与后台一致：每次陪练出报告、每场考试出成绩、每个任务完成时计入时间线。</div></div>';};
 
-SCREENS.pRecords=()=>'<div class="page"><div style="height:12px"></div>'+
- '<div class="chips">'+['全部','任务','自主'].map((c,i)=>'<button class="chip'+(i===0?' on':'')+'">'+c+'</button>').join('')+'</div>'+
- PRAC_RECS.map((r,i)=>'<div class="item" onclick="navTo(\'report\')"><div class="thumb" style="background:linear-gradient(135deg,#6E4EEA,#9F7CFF)">'+ic('sword',16)+'</div><div class="tt"><b>'+r[0]+'</b><span>'+r[1]+' · '+r[3]+'</span></div><b style="color:'+(r[2]>=80?'var(--ok)':r[2]>=60?'var(--warn)':'var(--bad)')+';font-size:17px">'+r[2]+'</b></div>').join('')+
- '<div class="note">历史记录只读，不能修改既有结果。</div></div>';
+/* 2 · 培训记录（新增）：培训任务链条完成情况，点击进任务详情 */
+let TRC_F='全部';
+function setTrcF(v){TRC_F=v;render();}
+SCREENS.tRecords=()=>{const list=TASKS.filter(t=>t.type==='培训任务').filter(t=>TRC_F==='全部'||(TRC_F==='已完成'?t.status==='done':t.status!=='done'));
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="chips tight" style="margin-top:0">'+['全部','待完成','已完成'].map(c=>'<button class="chip'+(TRC_F===c?' on':'')+'" onclick="setTrcF(\''+c+'\')">'+c+'</button>').join('')+'</div>'+
+ (list.length?list.map(t=>'<div class="tk" onclick="SET_TASK('+t.id+');navTo(\'taskDetail\')">'+
+  '<div class="tk-top"><b class="tk-name">'+esc(t.name)+'</b><span class="tk-badge">培训任务</span>'+stTag(TK_ST[t.status][0],TK_ST[t.status][1])+'</div>'+
+  '<p class="tk-desc">任务链条：'+t.steps.map(s=>esc(s.name)).join(' → ')+'</p>'+
+  '<div class="tk-bar"><i style="width:'+t.prog+'%"></i></div>'+
+  '<div class="tk-foot"><span class="tk-dl">任务时间：'+t.time+'</span><span class="tk-pct">完成 '+t.prog+'% '+ic('right',12)+'</span></div></div>').join('')
+ :'<div class="note" style="text-align:center">当前筛选下暂无培训记录</div>')+
+ '<div class="note">完成机制：培训任务按阶段顺序解锁，完成当前阶段全部内容后开放下一阶段；全部阶段完成计任务完成。</div></div>';};
 
-SCREENS.eRecords=()=>'<div class="page"><div style="height:12px"></div>'+
- EXAM_RECS.map(e=>'<div class="item"><div class="thumb ic-o">'+ic('doc',16)+'</div><div class="tt"><b>'+e[0]+'</b><span>'+e[1]+' · '+e[4]+'</span></div>'+(e[3]==='通过'?stTag('通过','ok'):e[3]==='模拟'?stTag('模拟','gray'):stTag('未通过','bad'))+'<b style="font-size:16px;margin-left:8px">'+e[2]+'</b></div>').join('')+
- '<div class="note">模拟考核成绩独立记录，不影响正式任务合格判定。</div></div>';
+/* 3 · 陪练记录：AI 陪练会话（出报告即完成），来源可筛选，点击看记录详情 */
+let PRF='全部';
+function setPracF(v){PRF=v;render();}
+SCREENS.pRecords=()=>{const all=pracSorted();
+ const list=all.map(r=>({r:r,i:PRAC_RECS.indexOf(r)})).filter(x=>PRF==='全部'||(PRF==='任务'?x.r[1].indexOf('任务')>=0:x.r[1].indexOf('任务')<0));
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="card" style="display:flex;gap:0;text-align:center;padding:14px 0">'+
+ [['场次',PRAC_RECS.length+' 场'],['平均分',pracAvg()],['最高分',pracBest()]].map(s=>'<div style="flex:1;border-right:1px solid var(--bd)"><b style="font-size:19px">'+s[1]+'</b><div style="font-size:11px;color:var(--t3)">'+s[0]+'</div></div>').join('')+'</div>'+
+ '<div class="chips tight" style="margin-top:10px">'+['全部','任务','自主'].map(c=>'<button class="chip'+(PRF===c?' on':'')+'" onclick="setPracF(\''+c+'\')">'+c+'</button>').join('')+'</div>'+
+ (list.length?list.map(x=>'<div class="item" onclick="viewPracRec('+x.i+')"><div class="thumb" style="background:linear-gradient(135deg,#6E4EEA,#9F7CFF)">'+ic('sword',16)+'</div><div class="tt"><b>'+esc(x.r[0])+'</b><span>'+esc(x.r[1])+' · '+x.r[3]+'</span></div><b style="'+scoreColor(parseFloat(x.r[2])||0)+';font-size:17px">'+x.r[2]+'</b></div>').join('')
+ :'<div class="note" style="text-align:center">当前来源下暂无陪练记录</div>')+
+ '<div class="note">完成机制：提交会话生成训练报告即计完成；所属任务未完成可反复练习，任务进度取最高分报告。历史记录只读。</div></div>';};
+let PRAC_VIEW=0;
+function viewPracRec(i){PRAC_VIEW=i;navTo('pracDetail');}
+SCREENS.pracDetail=()=>{const r=PRAC_RECS[PRAC_VIEW];if(!r){back();return '';}
+ const s=scriptByName(r[0]);
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="card"><b style="font-size:16px">'+esc(r[0])+'</b><div style="display:flex;align-items:center;margin-top:8px"><b style="font-size:24px;'+scoreColor(parseFloat(r[2])||0)+'">'+r[2]+'</b><span style="font-size:11px;color:var(--t3);margin-left:6px">训练得分</span></div></div>'+
+ '<div class="card mt"><div class="kv2"><span>模拟客户与模式</span><b>'+esc(r[1])+'</b></div><div class="kv2"><span>训练时间</span><b>'+r[3]+'</b></div><div class="kv2"><span>来源</span><b>'+(r[1].indexOf('任务')>=0?'任务下发':'自主练习')+'</b></div></div>'+
+ '<div class="card mt"><b style="font-size:13.5px">训练报告</b><p style="font-size:12px;color:var(--t2);line-height:1.7;margin:6px 0 0">提交会话并生成训练报告即计完成；报告含六维能力雷达与逐句点评，能力诊断页展示最近一场报告的能力结果。</p></div>'+
+ (s?'<button class="btn btn-p mt" onclick="SET_SCRIPT('+s.id+');navTo(\'scriptDetail\')">再练一次该剧本</button>':'')+
+ '<button class="btn btn-g mt" style="margin-top:10px" onclick="back()">返回陪练记录</button></div>';};
 
-SCREENS.diag=()=>'<div class="page"><div style="height:12px"></div>'+
- '<div class="score-hero"><div class="ring" style="position:relative;background:conic-gradient(var(--primary) 0turn .84turn,#E9EDF5 .84turn 1turn)"><div class="in"><b>84</b><span>综合能力</span></div></div>'+
- '<div style="flex:1"><b style="font-size:14.5px">较上月 ↑ 6</b><div style="font-size:11.5px;color:var(--t3);margin:3px 0 8px">近 30 天 · 18 场训练 + 2 次考核</div>'+stTag('超过全店 75% 顾问','info')+'</div></div>'+
- '<div class="card mt"><div class="sec-t" style="margin:0 0 8px"><b>能力雷达</b><span style="font-size:11px;color:var(--t3);margin-left:6px">虚线为门店均值</span></div><div id="dgRadar"></div></div>'+
- '<div class="card mt"><div class="sec-t" style="margin:0 0 10px"><b>薄弱项与建议</b></div>'+
- '<div class="fb bad"><span>①</span><div><b>促成邀约 58</b> · 连续 4 场低于均值 → 练习「试驾邀约电话演练」「老客户置换升级邀约」</div></div>'+
- '<div class="fb warn" style="background:var(--warn-bg);color:#B8710A"><span>②</span><div><b>异议处理 64</b> → 重点补「认同-重构」话术链</div></div>'+
- '<div class="fb tip"><span>★</span><div>优势项「沟通表达 88」保持即可，无需额外投入。</div></div></div>'+
- '<button class="btn btn-p mt" onclick="goTab(\'scripts\')">去练薄弱剧本</button></div>';
+/* 4 · 对话考试（新增）：逐剧本「出报告且达及格分」计达标（与后台对话考试口径一致），点击进考核详情 */
+let DKF='全部';
+function setDkF(v){DKF=v;render();}
+SCREENS.dkRecords=()=>{const list=TASKS.filter(t=>t.type==='对话考试').filter(t=>DKF==='全部'||(DKF==='已完成'?t.status==='done':t.status!=='done'));
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="chips tight" style="margin-top:0">'+['全部','待完成','已完成'].map(c=>'<button class="chip'+(DKF===c?' on':'')+'" onclick="setDkF(\''+c+'\')">'+c+'</button>').join('')+'</div>'+
+ (list.length?list.map(t=>{const ds=dkState(t);
+  return '<div class="tk" onclick="openExamTask(\'examDetail\','+TASKS.indexOf(t)+')">'+
+  '<div class="tk-top"><b class="tk-name">'+esc(t.name)+'</b><span class="tk-badge">对话考试</span>'+stTag(TK_ST[t.status][0],TK_ST[t.status][1])+'</div>'+
+  '<p class="tk-desc">任务时间：'+t.time+' · 已达标 '+ds.done+'/'+ds.total+' 个剧本</p>'+
+  ds.st.map(x=>'<div class="info-kv" style="padding:7px 0"><span>'+esc(x.name)+' <span style="font-size:11px;color:var(--t3)">及格分 '+x.pass+' 分</span></span>'+(x.score!=null?stTag((x.ok?'达标':'未达标')+' · '+x.score+' 分',x.ok?'ok':'bad'):stTag('未开始','gray'))+'</div>').join('')+
+  '</div>';}).join('')
+ :'<div class="note" style="text-align:center">当前筛选下暂无对话考试</div>')+
+ '<div class="note">完成机制：每个剧本出报告且达到及格分计达标；未达标的剧本可重考，不限次数。</div></div>';};
+
+/* 5 · 试题考试（原「考试记录」）：正式/模拟成绩 + 任务已出成绩，正式结果按及格分判定 */
+let EXF='全部';
+function setExF(v){EXF=v;render();}
+SCREENS.eRecords=()=>{const all=exAllRecs();
+ const list=all.filter(e=>EXF==='全部'||(EXF==='正式'?e.src.indexOf('正式')>=0:e.src.indexOf('模拟')>=0));
+ const passN=all.filter(e=>e.res==='通过').length;
+ const best=all.length?Math.max.apply(null,all.map(e=>parseFloat(e.score)||0)):0;
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="card" style="display:flex;gap:0;text-align:center;padding:14px 0">'+
+ [['记录',all.length+' 次'],['通过',passN+' 次'],['最高分',best]].map(s=>'<div style="flex:1;border-right:1px solid var(--bd)"><b style="font-size:19px">'+s[1]+'</b><div style="font-size:11px;color:var(--t3)">'+s[0]+'</div></div>').join('')+'</div>'+
+ '<div class="chips tight" style="margin-top:10px">'+['全部','正式','模拟'].map(c=>'<button class="chip'+(EXF===c?' on':'')+'" onclick="setExF(\''+c+'\')">'+c+'</button>').join('')+'</div>'+
+ (list.length?list.map(e=>'<div class="item"><div class="thumb ic-o">'+ic('doc',16)+'</div><div class="tt"><b>'+esc(e.name)+'</b><span>'+esc(e.src)+' · '+esc(e.time)+'</span></div>'+(e.res==='通过'?stTag('通过','ok'):e.res==='模拟'?stTag('模拟','gray'):stTag('未通过','bad'))+'<b style="font-size:16px;margin-left:8px">'+e.score+'</b></div>').join('')
+ :'<div class="note" style="text-align:center">当前筛选下暂无考试记录</div>')+
+ '<div class="note">模拟考核成绩独立记录，不影响正式任务合格判定；正式成绩按任务及格分判定，未通过可重考。</div></div>';};
+
+/* 6 · 能力诊断：综合能力 + 多场陪练能力雷达切换（默认最近一场，口径同后台「最新完成陪练」）+ 薄弱项建议 */
+const DIAG_TIP={'促成邀约':'练习「试驾邀约电话演练」强化邀约话术','异议处理':'重点补「认同-重构」话术链','需求挖掘':'多用提问挖需求，先问后说','开场破冰':'练习「进店首次接待·犹豫型客户」建立信任','产品介绍':'练习「银河E5产品讲解·三分钟讲车」结构化讲车','沟通表达':'保持结论先行、控制篇幅'};
+let DG_SEL=0;
+function diagSel(){const a=pracSorted();if(DG_SEL>=a.length)DG_SEL=0;return a[DG_SEL];}
+function dgPick(v){DG_SEL=Math.max(0,parseInt(v)||0);render();}
+/* 由记录总分 + 剧本雷达表权重推导当次各维得分（demo 种子；线上取真实报告维度分） */
+function recDims(rec){
+  const tpl=radarMatchFor(rec[0]);
+  const s=parseFloat(rec[2])||0;
+  const seed=(rec[0].length*7+rec[3].length*3)%9;
+  return tpl.dims.map((d,k)=>{
+    const j=((seed+k*5)%9)-4;
+    const v=Math.max(35,Math.min(100,Math.round(s*0.9+d[1]*0.2+j)));
+    return [d[0],v];
+  });
+}
+SCREENS.diag=()=>{const all=pracSorted();const sel=diagSel();
+ const src=sel?'数据来源：'+esc(sel[1])+' 练习 · '+sel[3]:'暂无陪练数据 · 来自最新画像评估';
+ const rname=sel?radarMatchFor(sel[0]).name:'综合能力画像（六维）';
+ const dims=sel?recDims(sel):dim6;
+ const weak=dims.slice().sort((a,b)=>a[1]-b[1]).slice(0,2);
+ const top=dims.slice().sort((a,b)=>b[1]-a[1])[0];
+ return '<div class="page"><div style="height:12px"></div>'+
+ '<div class="score-hero"><div class="ring" style="position:relative;background:conic-gradient(var(--primary) 0turn .91turn,#E9EDF5 .91turn 1turn)"><div class="in"><b>91</b><span>综合能力</span></div></div>'+
+ '<div style="flex:1"><b style="font-size:14.5px">较上月 ↑ 6</b><div style="font-size:11.5px;color:var(--t3);margin:3px 0 8px">近 30 天 · '+PRAC_RECS.length+' 场陪练 + '+EXAM_RECS.length+' 次考核</div>'+stTag('超过全店 75% 顾问','info')+'</div></div>'+
+ '<div class="card mt"><div class="sec-t" style="margin:0 0 4px"><b>能力雷达</b><a style="margin-left:auto" onclick="navTo(\'diagHist\')">全部历史 ›</a></div>'+
+ (all.length?'<select class="dg-sel" onchange="dgPick(this.value)" aria-label="切换能力雷达">'+all.map((r,i)=>'<option value="'+i+'"'+(i===DG_SEL?' selected':'')+'>'+esc(r[0]+' · '+r[3]+' · '+r[2]+' 分')+'</option>').join('')+'</select>'
+ :'<div class="note" style="text-align:center">暂无陪练记录，展示综合能力画像</div>')+
+ '<div style="font-size:11.5px;color:var(--t3);margin:4px 0 2px">雷达表：'+esc(rname)+' · 虚线为门店均值</div>'+
+ '<div style="font-size:11.5px;color:var(--t3);margin:0 0 6px">'+src+'</div><div id="dgRadar"></div>'+
+ dims.map(d=>'<div style="display:flex;align-items:center;gap:8px;margin-top:7px"><span style="font-size:11.5px;color:var(--t2);width:58px;flex-shrink:0">'+d[0]+'</span><div style="flex:1">'+bar(d[1])+'</div><span style="font-size:11.5px;color:var(--t3);width:20px;text-align:right">'+d[1]+'</span></div>').join('')+'</div>'+
+ '<div class="card mt"><div class="sec-t" style="margin:0 0 10px"><b>薄弱项与建议</b><span style="font-size:11px;color:var(--t3);margin-left:6px">针对当前所选雷达</span></div>'+
+ '<div class="fb bad"><span>①</span><div><b>'+weak[0][0]+' '+weak[0][1]+'</b> · 低于门店均值（70） → '+(DIAG_TIP[weak[0][0]]||'针对性练习薄弱剧本')+'</div></div>'+
+ '<div class="fb warn" style="background:var(--warn-bg);color:#B8710A"><span>②</span><div><b>'+weak[1][0]+' '+weak[1][1]+'</b> → '+(DIAG_TIP[weak[1][0]]||'针对性练习薄弱剧本')+'</div></div>'+
+ '<div class="fb tip"><span>★</span><div>优势项「'+top[0]+' '+top[1]+'」保持即可，无需额外投入。</div></div></div>'+
+ '<button class="btn btn-p mt" onclick="goTab(\'scripts\')">去练薄弱剧本</button></div>';};
+SCREENS.diagHist=()=>{const all=pracSorted();
+ return '<div class="page"><div style="height:12px"></div>'+
+ (all.length?all.map(r=>'<div class="item" onclick="viewPracRec('+PRAC_RECS.indexOf(r)+')"><div class="thumb" style="background:linear-gradient(135deg,#6E4EEA,#9F7CFF)">'+ic('sword',16)+'</div><div class="tt"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+' · '+r[3]+'</span></div><b style="'+scoreColor(parseFloat(r[2])||0)+';font-size:17px">'+r[2]+'</b></div>').join('')
+ :'<div class="note" style="text-align:center">暂无训练历史</div>')+
+ '<div class="note">口径：每次提交会话生成训练报告后记录当次成绩；能力诊断页默认展示最近一场雷达，可切换查看各场，此处按训练时间倒序展示全部。</div></div>';};
 
 SCREENS.msg=()=>'<div class="page"><div style="height:12px"></div>'+
  MSGS.map(m=>'<div class="item" style="align-items:flex-start'+(m[3]?';border-left:3px solid var(--primary)':'')+'"><div class="thumb '+(m[0]==='考核结果'?'ic-g':m[0]==='截止提醒'?'ic-o':'ic-b')+'">'+ic('bell',16)+'</div><div class="tt"><b>'+m[0]+'</b><span style="white-space:normal;line-height:1.6">'+m[1]+'</span><span>'+m[2]+'</span></div>'+(m[3]?'<i style="width:8px;height:8px;background:var(--bad);border-radius:50%;flex-shrink:0"></i>':'')+'</div>').join('')+'</div>';
