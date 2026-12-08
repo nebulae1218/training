@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 销售陪练页面导航</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f7fb;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.wrap{width:min(1000px,92vw);margin:0 auto;padding:64px 0}h1{margin:0 0 10px;font-size:36px}p{margin:0;color:#68738a}.meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}.page-time{display:inline-block;padding:5px 9px;border-radius:7px;background:#e8eefc;color:#536581;font-size:12px}.change-btn{padding:6px 10px;border:0;border-radius:7px;background:#315fc6;color:#fff;font:inherit;font-size:12px;cursor:pointer}.change-btn:hover{background:#244ca8}.section{margin-top:32px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}.section-head h2{margin:0;font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{display:block;padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 26px rgba(31,45,72,.08);transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4f7cff;box-shadow:0 12px 32px rgba(48,91,200,.14)}.tag{display:inline-block;margin-bottom:14px;padding:5px 10px;border-radius:999px;background:#edf3ff;color:#315fc6;font-size:12px;font-weight:700}.card h3{margin:0 0 8px;font-size:21px}.card span{color:#748096;font-size:14px}.card-actions{display:flex;gap:9px;margin-top:16px}.card-action{flex:1;padding:9px 12px;border-radius:8px;background:#315fc6;color:#fff;text-align:center;text-decoration:none;font-size:13px}.card-action:hover{background:#244ca8}.card-action.secondary{border:1px solid #c9d5ef;background:#f5f8ff;color:#315fc6}.card-action.secondary:hover{background:#e8efff}.updated{display:block;margin-top:12px;color:#8a94a8;font-size:12px}.docs{display:grid;gap:10px}.doc{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}.doc-main{min-width:0}.doc-name{font-size:15px;font-weight:600}.doc-time{margin-top:6px;color:#8a94a8;font-size:12px}.download{flex:none;padding:8px 14px;border-radius:8px;background:#315fc6;color:#fff;text-decoration:none;font-size:13px}.download:hover{background:#244ca8}.modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(20,31,52,.52);z-index:10}.modal.on{display:grid}.modal-card{width:min(580px,100%);max-height:min(720px,90vh);overflow:auto;padding:22px;border-radius:16px;background:#fff;box-shadow:0 24px 70px rgba(16,29,56,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modal-head h2{margin:0;font-size:20px}.close{width:32px;height:32px;border:0;border-radius:8px;background:#edf1f7;color:#4b5870;font-size:20px;cursor:pointer}.change-group{padding:13px 15px;border-radius:10px;background:#f6f8fc}.change-group+.change-group{margin-top:10px}.change-group h3{margin:0 0 7px;font-size:15px}.change-group p{color:#536078;font-size:13px;line-height:1.65}.change-group b{color:#24324a}.modal-time{margin-top:16px;color:#8a94a8;font-size:12px}@media(max-width:640px){.wrap{padding:36px 0}.card-actions{flex-direction:column}.doc{align-items:flex-start;flex-direction:column}.download{width:100%;text-align:center}.modal-card{padding:18px}}
+  </style>
+  <style>
+    .version-switch{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:8px;padding:8px;border:1px solid #e2e8f0;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(31,45,72,.13);backdrop-filter:blur(8px)}
+    .version-switch a{min-width:62px;padding:10px 11px;border-radius:9px;color:#536078;text-align:center;text-decoration:none;font-size:13px;font-weight:700}
+    .version-switch a:hover{background:#f1f5ff;color:#315fc6}.version-switch a.active{background:#315fc6;color:#fff}
+    .version-label{display:inline-block;margin:0 0 12px;padding:5px 10px;border-radius:999px;background:#e8eefc;color:#315fc6;font-size:13px;font-weight:700}
+    @media(min-width:641px) and (max-width:1200px){.wrap{margin-left:105px;margin-right:12px;width:auto}}
+    @media(max-width:640px){.version-switch{left:50%;top:auto;bottom:12px;transform:translateX(-50%);display:flex;padding:6px}.version-switch a{min-width:74px;padding:9px 14px}.wrap{padding-bottom:82px}}
+  </style>
+</head>
+<body>
+  <nav class="version-switch" aria-label="原型版本">
+    <a href="index.html">V1.0</a>
+    <a class="active" href="v2.html" aria-current="page">V2.0</a>
+  </nav>
+  <main class="wrap">
+    <h1>AI 销售陪练</h1>
+    <div class="version-label">当前版本：V2.0</div>
+    <p>请选择要查看的产品端或下载需求文档</p>
+    <div class="meta-row"><span class="page-time">页面更新时间：2026年12月08日 14:55</span><button class="change-btn" type="button" onclick="openChanges()">本次改动点</button></div>
+    <section class="section">
+      <div class="section-head"><h2>产品原型</h2></div>
+      <div class="grid">
+        <div class="card"><b class="tag">管理后台 · V2.0</b><h3>客户管理后台</h3><span>查看或下载管理端 V2.0 HTML</span><div class="card-actions"><a class="card-action" href="admin-v2.0-1208.html">进入页面 →</a><a class="card-action secondary" href="admin-v2.0-1208.html" download>下载 HTML</a></div><small class="updated">更新时间：2026年12月08日 14:55</small></div>
+        <div class="card"><b class="tag">学员端 · V2.0</b><h3>学员端 APP</h3><span>查看或下载学员端 V2.0 HTML</span><div class="card-actions"><a class="card-action" href="app-v2.0-1208.html">进入页面 →</a><a class="card-action secondary" href="app-v2.0-1208.html" download>下载 HTML</a></div><small class="updated">更新时间：2026年12月08日 14:55</small></div>
+        <div class="card"><b class="tag">质检端</b><h3>VOC质检端</h3><span>查看或下载 VOC 质检原型 HTML</span><div class="card-actions"><a class="card-action" href="voc-1202.html">进入页面 →</a><a class="card-action secondary" href="voc-1202.html" download>下载 HTML</a></div><small class="updated">更新时间：2026年12月08日 13:15</small></div>
+        <a class="card" href="AIsales_PRD.html"><b class="tag">产品文档</b><h3>产品需求文档</h3><span>查看 PRD 页面 →</span><small class="updated">更新时间：2026年11月04日 13:12</small></a>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>需求文档下载</h2><p>Markdown 格式</p></div>
+      <div class="docs">
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · SaaS 底层基础架构与权限设计说明 V1.2</div><div class="doc-time">更新时间：2026年11月11日 20:02</div></div><a class="download" href="AI陪练_SaaS底层基础架构与权限设计说明_V1.2.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · 组织架构、员工与角色管理需求说明 V1.1</div><div class="doc-time">更新时间：2026年11月11日 20:02</div></div><a class="download" href="AI陪练_组织架构员工角色管理需求说明_V1.1.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 登录模块需求说明 V1.2</div><div class="doc-time">更新时间：2026年11月11日 20:02</div></div><a class="download" href="AI陪练_admin_登录模块需求说明_V1.2.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 剧本管理需求说明 V1.2</div><div class="doc-time">更新时间：2026年11月18日 13:07</div></div><a class="download" href="AI陪练_admin_剧本管理需求说明_V1.2.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 模拟客户库需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月18日 13:07</div></div><a class="download" href="AI陪练_admin_模拟客户库需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 能力雷达需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月18日 13:07</div></div><a class="download" href="AI陪练_admin_能力雷达需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 素材管理模块需求说明 V1.2</div><div class="doc-time">更新时间：2026年11月18日 13:07</div></div><a class="download" href="AI陪练_admin_素材管理模块需求说明_V1.2.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 课程管理需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月20日 17:16</div></div><a class="download" href="AI陪练_admin_课程管理需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 题库管理需求说明 V1.1</div><div class="doc-time">更新时间：2026年11月23日 17:29</div></div><a class="download" href="AI陪练_admin_题库管理需求说明_V1.1.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 培训中心需求说明 V1.4</div><div class="doc-time">更新时间：2026年12月08日 13:15</div></div><a class="download" href="AI陪练_admin_培训中心需求说明_V1.4_1202.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · App AI陪练模块需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月18日 13:07</div></div><a class="download" href="AI陪练_APP_AI陪练模块需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · App 课程中心模块需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月20日 17:16</div></div><a class="download" href="AI陪练_app_课程中心模块需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · App 登录模块需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月11日 20:02</div></div><a class="download" href="AI陪练_app_登录模块需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · App 任务需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月25日 19:26</div></div><a class="download" href="AI陪练_app_任务需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 工作台首页需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月30日 20:18</div></div><a class="download" href="AI陪练_admin_工作台首页需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · Admin 训练与数据分析需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月30日 20:18</div></div><a class="download" href="AI陪练_admin_训练与数据分析需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · App 我的模块需求说明 V1.0</div><div class="doc-time">更新时间：2026年11月30日 20:18</div></div><a class="download" href="AI陪练_app_我的模块需求说明_V1.0.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · VOC 需求说明</div><div class="doc-time">更新时间：2026年12月08日 13:15</div></div><a class="download" href="AI陪练_VOC_需求说明.md" download>下载文档</a></div>
+        <div class="doc"><div class="doc-main"><div class="doc-name">AI陪练 · H5 防作弊需求说明</div><div class="doc-time">更新时间：2026年12月08日 14:55</div></div><a class="download" href="AI陪练-H5防作弊-需求说明.md" download>下载文档</a></div>
+      </div>
+    </section>
+  </main>
+  <div class="modal" id="changeModal" role="dialog" aria-modal="true" aria-labelledby="changeTitle" onclick="closeByMask(event)">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="changeTitle">本次改动点</h2><button class="close" type="button" aria-label="关闭" onclick="closeChanges()">×</button></div>
+      <div class="change-group"><h3>管理后台与学员端 · V2.0</h3><p><b>新增：</b>发布管理后台和学员端 V2.0 原型；管理后台学员端跳转已对应 V2.0 学员端。</p></div>
+      <div class="change-group"><h3>H5 防作弊</h3><p><b>新增：</b>上传 H5 防作弊需求说明，包含终端兼容、切屏与异常记录、考试连续性及学员端交互规则。</p></div>
+      <div class="change-group"><h3>版本导航</h3><p><b>新增：</b>左侧悬浮菜单可切换 V1.0 / V2.0；V2.0 沿用原首页结构并链接到本版本原型。</p></div>
+      <div class="modal-time">更新时间：2026年12月08日 14:55</div>
+    </div>
+  </div>
+  <script>
+    const changeModal=document.getElementById('changeModal');
+    function openChanges(){changeModal.classList.add('on');document.body.style.overflow='hidden'}
+    function closeChanges(){changeModal.classList.remove('on');document.body.style.overflow=''}
+    function closeByMask(event){if(event.target===changeModal)closeChanges()}
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeChanges()});
+  </script>
+</body>
+</html>

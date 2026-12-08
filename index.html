@@ -7,12 +7,25 @@
   <style>
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f7fb;color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}.wrap{width:min(1000px,92vw);margin:0 auto;padding:64px 0}h1{margin:0 0 10px;font-size:36px}p{margin:0;color:#68738a}.meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}.page-time{display:inline-block;padding:5px 9px;border-radius:7px;background:#e8eefc;color:#536581;font-size:12px}.change-btn{padding:6px 10px;border:0;border-radius:7px;background:#315fc6;color:#fff;font:inherit;font-size:12px;cursor:pointer}.change-btn:hover{background:#244ca8}.section{margin-top:32px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}.section-head h2{margin:0;font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{display:block;padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 26px rgba(31,45,72,.08);transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4f7cff;box-shadow:0 12px 32px rgba(48,91,200,.14)}.tag{display:inline-block;margin-bottom:14px;padding:5px 10px;border-radius:999px;background:#edf3ff;color:#315fc6;font-size:12px;font-weight:700}.card h3{margin:0 0 8px;font-size:21px}.card span{color:#748096;font-size:14px}.card-actions{display:flex;gap:9px;margin-top:16px}.card-action{flex:1;padding:9px 12px;border-radius:8px;background:#315fc6;color:#fff;text-align:center;text-decoration:none;font-size:13px}.card-action:hover{background:#244ca8}.card-action.secondary{border:1px solid #c9d5ef;background:#f5f8ff;color:#315fc6}.card-action.secondary:hover{background:#e8efff}.updated{display:block;margin-top:12px;color:#8a94a8;font-size:12px}.docs{display:grid;gap:10px}.doc{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}.doc-main{min-width:0}.doc-name{font-size:15px;font-weight:600}.doc-time{margin-top:6px;color:#8a94a8;font-size:12px}.download{flex:none;padding:8px 14px;border-radius:8px;background:#315fc6;color:#fff;text-decoration:none;font-size:13px}.download:hover{background:#244ca8}.modal{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(20,31,52,.52);z-index:10}.modal.on{display:grid}.modal-card{width:min(580px,100%);max-height:min(720px,90vh);overflow:auto;padding:22px;border-radius:16px;background:#fff;box-shadow:0 24px 70px rgba(16,29,56,.25)}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.modal-head h2{margin:0;font-size:20px}.close{width:32px;height:32px;border:0;border-radius:8px;background:#edf1f7;color:#4b5870;font-size:20px;cursor:pointer}.change-group{padding:13px 15px;border-radius:10px;background:#f6f8fc}.change-group+.change-group{margin-top:10px}.change-group h3{margin:0 0 7px;font-size:15px}.change-group p{color:#536078;font-size:13px;line-height:1.65}.change-group b{color:#24324a}.modal-time{margin-top:16px;color:#8a94a8;font-size:12px}@media(max-width:640px){.wrap{padding:36px 0}.card-actions{flex-direction:column}.doc{align-items:flex-start;flex-direction:column}.download{width:100%;text-align:center}.modal-card{padding:18px}}
   </style>
+  <style>
+    .version-switch{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:8px;padding:8px;border:1px solid #e2e8f0;border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 8px 28px rgba(31,45,72,.13);backdrop-filter:blur(8px)}
+    .version-switch a{min-width:62px;padding:10px 11px;border-radius:9px;color:#536078;text-align:center;text-decoration:none;font-size:13px;font-weight:700}
+    .version-switch a:hover{background:#f1f5ff;color:#315fc6}.version-switch a.active{background:#315fc6;color:#fff}
+    .version-label{display:inline-block;margin:0 0 12px;padding:5px 10px;border-radius:999px;background:#e8eefc;color:#315fc6;font-size:13px;font-weight:700}
+    @media(min-width:641px) and (max-width:1200px){.wrap{margin-left:105px;margin-right:12px;width:auto}}
+    @media(max-width:640px){.version-switch{left:50%;top:auto;bottom:12px;transform:translateX(-50%);display:flex;padding:6px}.version-switch a{min-width:74px;padding:9px 14px}.wrap{padding-bottom:82px}}
+  </style>
 </head>
 <body>
+  <nav class="version-switch" aria-label="原型版本">
+    <a class="active" href="index.html" aria-current="page">V1.0</a>
+    <a href="v2.html">V2.0</a>
+  </nav>
   <main class="wrap">
     <h1>AI 销售陪练</h1>
+    <div class="version-label">当前版本：V1.0</div>
     <p>请选择要查看的产品端或下载需求文档</p>
-    <div class="meta-row"><span class="page-time">页面更新时间：2026年12月08日 13:15</span><button class="change-btn" type="button" onclick="openChanges()">本次改动点</button></div>
+    <div class="meta-row"><span class="page-time">页面更新时间：2026年12月08日 14:55</span><button class="change-btn" type="button" onclick="openChanges()">本次改动点</button></div>
     <section class="section">
       <div class="section-head"><h2>产品原型</h2></div>
       <div class="grid">
@@ -52,7 +65,8 @@
       <div class="change-group"><h3>VOC质检端 · 新增</h3><p><b>新增：</b>VOC 质检端原型，提供员工能力管理、VOC 任务配置与推送入口。<br><b>新增：</b>VOC 需求文档，覆盖员工能力画像筛选、AI陪练任务衔接、推送记录与接口流程。</p></div>
       <div class="change-group"><h3>管理后台 · 培训中心</h3><p><b>更新：</b>培训中心需求说明升级至 V1.4，覆盖五类任务配置、触发与周期规则、动态人员匹配及状态管理。</p></div>
       <div class="change-group"><h3>原型入口与下载</h3><p><b>更新：</b>新增 VOC质检端页面及 HTML 下载入口；更新管理后台、学员端 HTML 和需求文档下载链接。</p></div>
-      <div class="modal-time">更新时间：2026年12月08日 13:15</div>
+      <div class="change-group"><h3>版本导航</h3><p><b>新增：</b>页面左侧增加 V1.0 / V2.0 悬浮菜单，可在两版原型之间切换；V1.0 保留原有页面内容。</p></div>
+      <div class="modal-time">更新时间：2026年12月08日 14:55</div>
     </div>
   </div>
   <script>
