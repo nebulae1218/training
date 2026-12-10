@@ -1352,14 +1352,23 @@ body.chpwd .chpwd-page{display:flex}
 .avs-mat-add{height:38px;margin:0 10px 10px;border:1px dashed var(--primary-bd);border-radius:8px;background:#F7FAFF;color:var(--primary);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
 .avs-mat-add:hover{background:var(--primary-bg)}
 /* 预览区 */
-.avs-stage{flex:1;min-height:0;background:#F8FAFD;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.avs-stage{flex:1;min-height:0;background:#232833;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.avs-stage-idle{padding:26px}
+.avs-idle{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.avs-idle-ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#8ea6ff}
+.avs-idle b{font-size:14px;color:#fff;font-weight:650}
+.avs-idle>span{font-size:12px;line-height:1.7;color:#9aa6bd}
+.avs-idle em{font-style:normal;font-size:10.5px;color:#6f7c94}
+.avs-flow{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+.avs-flow span{display:flex;align-items:center;gap:5px;font-size:11px;color:#c3ccdd;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:3px 9px}
+.avs-flow i{font-style:normal;width:14px;height:14px;border-radius:50%;background:#3a76ff;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center}
 .avs-frame{width:100%;max-width:700px;aspect-ratio:16/9;max-height:100%;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 30px -14px rgba(20,31,74,.18);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .avs-page{flex:1;padding:6% 8%;overflow:hidden}
 .avs-page-tag{display:inline-block;font-size:10px;color:var(--primary);background:var(--primary-bg);border-radius:4px;padding:2px 7px;margin-bottom:12px}
 .avs-page h4{font-size:clamp(12px,1.8vw,20px);color:var(--t1);margin-bottom:14px;line-height:1.4}
 .avs-page p{font-size:clamp(10px,1.15vw,13px);color:var(--t2);line-height:2;margin-bottom:7px}
 .avs-page .hl{background:linear-gradient(transparent 62%,#FFE9A8 62%);font-weight:600;color:var(--t1)}
-.avs-sub{position:absolute;left:10%;right:10%;bottom:12%;text-align:center;font-size:clamp(10px,1.3vw,14px);font-weight:600;color:#fff;background:rgba(15,23,52,.72);border-radius:6px;padding:6px 12px;line-height:1.5}
+.avs-sub{position:absolute;left:10%;right:10%;bottom:20%;text-align:center;font-size:clamp(10px,1.3vw,14px);font-weight:600;color:#fff;background:rgba(15,23,52,.72);border-radius:6px;padding:6px 12px;line-height:1.5}
 .avs-playbtn{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:rgba(15,23,52,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;backdrop-filter:blur(2px)}
 .avs-playbtn:hover{background:var(--primary)}
 .avs-tools{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;background:#fff;border-bottom:1px solid var(--bd)}
@@ -1434,6 +1443,61 @@ body.chpwd .chpwd-page{display:flex}
 .avs-bg-bar{display:flex;align-items:center;gap:10px;padding:0 14px 10px}
 .avs-bg-bar span{font-size:11.5px;color:var(--t2)}
 .avs-bg-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 10px}
+.ai-task-scope{padding:12px 14px;background:var(--surface-2);border-radius:9px}
+.ai-task-scope>b{font-size:12.5px;color:var(--t1)}
+.ai-task-scope .rchips{margin-top:8px}
+.ai-task-scope p{font-size:11px;color:var(--t3);margin-top:8px;line-height:1.6}
+.avs-slices{flex:none;border-bottom:1px solid var(--bd);background:#fff;padding:8px 12px}
+.avs-slices-hd{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--t3);margin-bottom:6px}
+.avs-slices-hd b{color:var(--t1);font-size:12.5px}
+.avs-slices-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.avs-slice{flex:none;min-width:66px;height:32px;border:1px solid var(--bd-2);border-radius:7px;background:#fff;color:var(--t2);font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
+.avs-slice:hover{border-color:var(--primary-bd)}
+.avs-slice.on{border-color:var(--primary);background:var(--primary-bg);color:var(--primary)}
+.avs-slice em{font-style:normal;font-size:9px;color:var(--t3);background:var(--surface-2);border-radius:3px;padding:0 3px}
+.avs-slice b{font-size:9px;color:var(--ok)}
+.avs-slices-act{display:flex;justify-content:flex-end;margin-top:6px}
+.avs-slices-act .btn{height:28px;font-size:11.5px}
+.avs-ppt{position:absolute;inset:0;background:#fff;padding:7% 9%;display:flex;flex-direction:column;overflow:hidden}
+.avs-ppt-tag{align-self:flex-start;font-size:10px;color:var(--primary);background:var(--primary-bg);border-radius:4px;padding:2px 7px;margin-bottom:12px}
+.avs-ppt h4{font-size:clamp(12px,1.9vw,21px);color:var(--t1);margin-bottom:14px}
+.avs-ppt ul{margin:0;padding-left:20px}
+.avs-ppt li{font-size:clamp(10px,1.2vw,14px);color:var(--t2);line-height:2.1}
+.avs-ppt li:nth-child(1){background:linear-gradient(transparent 68%,#FFE9A8 68%)}
+
+.avs-playbar{position:absolute;left:0;right:0;bottom:0;height:32px;background:rgba(15,23,42,.86);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:11px;border-radius:0 0 8px 8px}
+.avs-playbar b{font-weight:500;font-variant-numeric:tabular-nums}
+.avs-playbar .grow{flex:1}
+.avs-sublist{flex:none;background:#fff;border-top:1px solid var(--bd);display:flex;flex-direction:column;min-height:150px}
+.avs-resizer{height:8px;flex:none;cursor:ns-resize;background:#F7F9FC;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center}
+.avs-resizer::after{content:'';width:38px;height:3px;border-radius:2px;background:var(--bd-2)}
+.avs-resizer:hover{background:var(--primary-bg)}
+.avs-resizer:hover::after{background:var(--primary)}
+.avs-mat-readonly{margin:0 10px 10px;padding:9px;border:1px dashed var(--bd-2);border-radius:8px;background:var(--surface-2);color:var(--t3);font-size:11px;line-height:1.6;text-align:center}
+.avs-sublist-hd{height:34px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--bd)}
+.avs-sublist-hd b{font-size:12.5px;color:var(--t1)}
+.avs-sublist-hd span{margin-left:auto;font-size:11px;color:var(--t3)}
+.avs-subitems{flex:1;min-height:0;overflow-y:auto;padding:8px 12px}
+.avs-subitem{border:1px solid var(--bd);border-radius:9px;padding:8px 11px;margin-bottom:8px;cursor:pointer;position:relative;background:#fff;transition:.15s}
+.avs-subitem:last-child{margin-bottom:0}
+.avs-subitem:hover{border-color:var(--primary-bd)}
+.avs-subitem.on{border-color:var(--primary);background:#FAFCFF}
+.avs-subitem-hd{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--t3)}
+.avs-subitem-code{font-size:12px;font-weight:700;color:var(--t1)}
+.avs-subitem-tag{margin-left:auto}
+.avs-subitem-text{font-size:12.5px;color:var(--t1);margin-top:6px;line-height:1.6;padding-right:22px}
+.avs-subitem-edit{position:absolute;right:10px;bottom:9px;opacity:0;color:var(--t3);font-size:13px}
+.avs-subitem:hover .avs-subitem-edit{opacity:1}
+.avs-subitem-edit:hover{color:var(--primary)}
+.avs-sub-editbox{margin-top:7px}
+.avs-sub-editbox textarea{width:100%;min-height:56px;resize:vertical;border:1px solid var(--primary-bd);border-radius:7px;padding:8px 10px;font-size:12.5px;line-height:1.6;color:var(--t1);outline:none;font-family:inherit}
+.avs-sub-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:7px}
+.avs-sub-acts .btn{height:28px;padding:0 14px;font-size:11.5px}
+.avs-sublist-foot{min-height:44px;flex:none;border-top:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:7px 12px}
+.avs-sublist-foot>span:first-child{flex:1}
+.avs-sublist-foot b{font-size:11.5px;color:var(--t1)}
+.avs-sublist-foot em{display:block;font-style:normal;font-size:10.5px;color:var(--t3)}
+.avs-sublist-foot .btn[disabled]{opacity:.5;cursor:not-allowed}.avs-ppt-no{position:absolute;right:16px;bottom:12px;font-size:10px;color:var(--t3)}
 .avs-bg-filter{display:flex;gap:8px;padding:0 14px 10px}
 .avs-bg-filter select{height:34px;border:1px solid var(--bd-2);border-radius:7px;padding:0 8px;font-size:12px;color:var(--t2);background:#fff;outline:none}
 .avs-bg-search{flex:1;display:flex;align-items:center;gap:6px;border:1px solid var(--bd-2);border-radius:7px;padding:0 9px;color:var(--t3)}
@@ -2316,11 +2380,11 @@ const DB={
 /* 角色管理 V1.1：业务岗位角色（不含管理权限）与管理角色（含应用/功能/数据权限）分离 */
  roles:{filters:['类型:全部|管理角色|业务岗位角色'],
   list:[
-   {name:'集团管理员',type:'管理',org:'集团本部',belong:'长久集团租户',desc:'集团级全模块管理，含组织、资源、任务、人员',status:'启用',dataScope:'全部组织',app:{admin:true,student:true},perms:['script:view','script:create','script:edit','script:delete','script:publish','script:authorize','course:*','task:*','user:*','org:*'],empCount:3,creator:'本组织创建',editable:true},
-   {name:'区域培训专员',type:'管理',org:'华北区域',belong:'长久集团租户',desc:'所辖区域培训任务与训练数据管理',status:'启用',dataScope:'本组织及以下',app:{admin:true,student:false},perms:['script:view','script:create','script:edit','task:create','task:view','rlearn:view','rpractice:view','rtask:view'],empCount:12,creator:'本组织创建',editable:true},
-   {name:'店长',type:'管理',org:'北京长久博瑞店',belong:'长久集团租户',desc:'本门店人员、任务与训练记录管理',status:'启用',dataScope:'本组织及以下',app:{admin:true,student:false},perms:['script:view','task:create','task:view','user:view','rlearn:view','rtask:view'],empCount:26,creator:'上级组织分配',editable:false},
-   {name:'销售顾问',type:'岗位',org:'全集团门店',belong:'长久集团租户',desc:'标识从事新车销售业务岗位，用于剧本适用范围与任务分配',status:'启用',dataScope:'仅本人',app:{admin:false,student:true},perms:[],empCount:184,creator:'行业包初始化',editable:false},
-   {name:'金融专员',type:'岗位',org:'全集团门店',belong:'长久集团租户',desc:'标识金融/保险业务岗位，用于专业剧本适用与任务分配',status:'启用',dataScope:'仅本人',app:{admin:false,student:true},perms:[],empCount:31,creator:'行业包初始化',editable:false}],
+   {name:'集团管理员',type:'管理',org:'集团本部',belong:'长久集团租户',desc:'集团级全模块管理，含组织、资源、任务、人员',status:'启用',dataScope:'全部组织',aiTaskScope:'全组织',app:{admin:true,student:true},perms:['script:view','script:create','script:edit','script:delete','script:publish','script:authorize','course:*','task:*','user:*','org:*'],empCount:3,creator:'本组织创建',editable:true},
+   {name:'区域培训专员',type:'管理',org:'华北区域',belong:'长久集团租户',desc:'所辖区域培训任务与训练数据管理',status:'启用',dataScope:'本组织及以下',aiTaskScope:'本部门',app:{admin:true,student:false},perms:['script:view','script:create','script:edit','task:create','task:view','rlearn:view','rpractice:view','rtask:view'],empCount:12,creator:'本组织创建',editable:true},
+   {name:'店长',type:'管理',org:'北京长久博瑞店',belong:'长久集团租户',desc:'本门店人员、任务与训练记录管理',status:'启用',dataScope:'本组织及以下',aiTaskScope:'本部门',app:{admin:true,student:false},perms:['script:view','task:create','task:view','user:view','rlearn:view','rtask:view'],empCount:26,creator:'上级组织分配',editable:false},
+   {name:'销售顾问',type:'岗位',org:'全集团门店',belong:'长久集团租户',desc:'标识从事新车销售业务岗位，用于剧本适用范围与任务分配',status:'启用',dataScope:'仅本人',aiTaskScope:'本人',app:{admin:false,student:true},perms:[],empCount:184,creator:'行业包初始化',editable:false},
+   {name:'金融专员',type:'岗位',org:'全集团门店',belong:'长久集团租户',desc:'标识金融/保险业务岗位，用于专业剧本适用与任务分配',status:'启用',dataScope:'仅本人',aiTaskScope:'本人',app:{admin:false,student:true},perms:[],empCount:31,creator:'行业包初始化',editable:false}],
   detail:['角色名称','角色类型','功能权限（菜单/按钮）','组织数据范围','关联员工数']},
 
  /* 标签管理：来源=自建 / 久智数联推送；员工侧称「标签字段」，一人可多个 */
@@ -7696,6 +7760,10 @@ function pgRoleNew(){
       '<div class="perm-modules">'+permCardsHtml(PERM_DEMO, isEdit?r.perms:[], isEdit?r.modScopes:{}, true, 'fp')+'</div></div>'+
     '<div class="perm-group"><div class="perm-group-title">组织与系统管理 <span class="perm-cnt" id="osCnt">0</span></div>'+
       '<div class="perm-modules">'+permCardsHtml(ORGSYS_DEMO, isEdit?r.perms:[], isEdit?r.modScopes:{}, true, 'os', false)+'</div></div>'+
+    '<div class="perm-group"><div class="perm-group-title">AI生成任务权限 <span class="perm-cnt">查看范围</span></div>'+
+      '<div class="perm-modules"><div class="ai-task-scope"><b>可查看的 AI 生成任务范围</b>'+
+      '<div class="rchips">'+rOpt('rAiTaskScope',['全组织','本部门','本人'],isEdit&&r.aiTaskScope?r.aiTaskScope:'全组织')+'</div>'+
+      '<p>全组织：可看所有人生成的任务；本部门：仅本部门成员的任务；本人：仅自己创建的任务。</p></div></div></div>'+
     '</div>');
   N.push('</div>');
   N.push('<div class="pn-aside"><div class="pn-card pn-pv">'+
@@ -7739,6 +7807,8 @@ function updateRolePreview(){
   else { prog.textContent='必填项：角色名称 *'; prog.classList.remove('ok'); }
 }
 function rolePrefill(r){
+  const aiScope=r.aiTaskScope||'全组织';
+  document.querySelectorAll('input[name="rAiTaskScope"]').forEach(e=>{e.checked=(e.value===aiScope);});
   const g=id=>document.getElementById(id);
   const set=(id,v)=>{const el=g(id);if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
   set('rName',r.name||'');
@@ -7801,9 +7871,11 @@ function roleSaveNew(draft){
     ORGSYS_DEMO.forEach((gr,gi)=>{ const sel=document.querySelector('select[name="os_scope_'+gi+'"]'); if(sel)modScopes[gr.g]=sel.value; });
   }
   const dataScope=post?'仅本人':(adminOn?'本组织及以下':'仅本人');
+  const aiScopeEl=document.querySelector('input[name="rAiTaskScope"]:checked');
+  const aiTaskScope=aiScopeEl?aiScopeEl.value:'全组织';
   const statusEl=document.querySelector('input[name="rStatus"]:checked');
   const status=statusEl?statusEl.value:'启用';
-  const base={name,type:origType,dataScope,modScopes,perms,app,belong:'长久集团租户',desc,status,empCount:0,creator:'本组织创建',editable:true};
+  const base={name,type:origType,dataScope,aiTaskScope,modScopes,perms,app,belong:'长久集团租户',desc,status,empCount:0,creator:'本组织创建',editable:true};
   if(isEdit){
     const idx=ROLE_EDIT;
     base.empCount=(DB.roles.list[idx]&&DB.roles.list[idx].empCount)||0;
@@ -8662,9 +8734,9 @@ function pgCourseDetail(){
       '<div class="crs-pv-chaps">'+chapters.map((c,i)=>'<div class="crs-pv-chap"><b>'+(i+1)+'</b><span>'+esc(c.title)+'</span><em>'+esc(c.type)+'</em></div>').join('')+'</div>'+
       '</div></div></div></div></div>';
 }
-/* ==================== AI生成视频课程（与课程管理融合 · 1209 改版） ====================
-   流程：课程管理 → AI生成视频课程 → 选文档素材 → 生成（文字稿 → TTS → 视频）
-        → 后台生成 → 完成后查看预览/改文案与 TTS → 保存为素材 → 创建课程          */
+/* ==================== AI生成视频课程（与课程管理融合 · 1210 优化） ====================
+   素材 → 按分钟切片（PPT=文档页面；PDF/Word=图片背景）→ 后端预估时间生成
+        → 90% 等待完成信号 → 预览改文案/TTS（按切片）→ 保存为素材 → 创建课程        */
 const AI_VS_KEY='cj_ai_video_tasks';
 const AI_VS_EXTS=['pdf','doc','docx','ppt','pptx'];
 const AI_VS_BG_PRESETS=[
@@ -8678,32 +8750,65 @@ function aiVsPresetBg(p){
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.c1+'"/><stop offset="1" stop-color="'+p.c2+'"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><circle cx="1080" cy="130" r="180" fill="#ffffff" opacity="0.06"/><circle cx="150" cy="640" r="230" fill="#ffffff" opacity="0.05"/><rect x="74" y="86" width="10" height="92" rx="5" fill="#4FE0B0"/><text x="108" y="142" fill="#ffffff" font-size="54" font-family="sans-serif" font-weight="700">AI 生成视频课程</text><text x="110" y="196" fill="#C4D6FF" font-size="26" font-family="sans-serif">文档内容 · 智能播报 · 图片背景</text></svg>');
 }
 const AI_VS_BG_DEFAULT=aiVsPresetBg(AI_VS_BG_PRESETS[0]);
-let AI_VS={name:'未命名视频',mats:[],bg:'p1',bgName:'经典深蓝',script:'',dur:0,voice:'知性女声',sub:true,zoom:100,playing:false,taskId:null,audioSynced:false,layer:'字幕'};
+let AI_VS={name:'未命名视频',mats:[],bg:'p1',bgName:'经典深蓝',script:'',slices:[],curSlice:0,dur:0,voice:'知性女声',sub:true,zoom:100,playing:false,taskId:null,audioSynced:false,layer:'字幕'};
 let AI_VS_MAT_PICK=new Set(), AI_VS_MAT_GROUP='all', AI_VS_MAT_Q='', AI_VS_TICK=null;
-let COURSE_PRESET=null;   /* 生成完成后带入新建课程页的视频章节 */
+let AI_VS_BG_Q='', AI_VS_BG_GROUP='all', AI_VS_BG_TMP=null;
+let AI_VIEW_SCOPE=null;   /* demo 演示用：覆盖角色权限视角 */
+let AI_VS_SUB_H=282, AI_VS_RESIZE={on:false,startY:0,startH:0};
+let COURSE_PRESET=null;
 
-/* ---- 生成任务：localStorage 持久化，进度按提交时间推进（退出后仍在后台继续） ---- */
+/* ---- 任务持久化 / 进度：后端预估时间 + 未完成最多 90% ---- */
 function aiTaskRead(){ try{const a=JSON.parse(localStorage.getItem(AI_VS_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];} }
 function aiTaskWrite(a){ try{localStorage.setItem(AI_VS_KEY,JSON.stringify(a));}catch(e){} }
-function aiTaskPct(t){ return Math.max(0,Math.min(100,Math.floor((Date.now()-Number(t.createdAt||0))/(Number(t.durMs||60000))*100))); }
-function aiTaskStage(p){ if(p>=100)return '生成完成'; if(p<15)return '正在提取文档文字稿'; if(p<45)return '正在合成 TTS 语音播报'; if(p<90)return '正在渲染视频画面'; return '后期合成中'; }
+function aiTaskPct(t){
+  if(t.completed)return 100;
+  const est=Number(t.estimate||60000);
+  const p=Math.floor((Date.now()-Number(t.createdAt||0))/est*100);
+  return Math.max(0,Math.min(90,p));
+}
+function aiTaskStage(p){ if(p>=100)return '生成完成'; if(p<15)return '正在提取文档文字稿'; if(p<45)return '正在合成 TTS 语音播报'; if(p<90)return '正在渲染视频画面'; return '后端生成中（进度停在 90%，等待完成信号）'; }
 function aiTaskBadge(){ const n=aiTaskRead().filter(t=>aiTaskPct(t)<100).length; return n?'<span class="ai-badge">'+n+'</span>':''; }
 function aiTaskTime(ts){ if(!ts)return '—'; const d=new Date(Number(ts)),p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
 
-/* ---- 编辑器状态：文档素材 → 播报文案（字幕稿）；画面 = 固定图片背景 ---- */
+/* ---- 角色权限：全组织 / 本部门 / 本人 ---- */
+function aiTaskScope(){
+  if(AI_VIEW_SCOPE)return AI_VIEW_SCOPE;
+  const role=(curTenant&&curTenant.role)||'';
+  const r=DB.roles.list.find(x=>x.name===role);
+  if(r&&r.aiTaskScope)return r.aiTaskScope;
+  const ds=r&&r.dataScope;
+  return ds==='全部组织'?'全组织':(ds==='本组织及以下'?'本部门':'本人');
+}
+function aiTaskVisible(t){
+  const sc=aiTaskScope();
+  if(sc==='全组织')return true;
+  const me=(cur&&cur.acct&&cur.acct.name)||'系统管理员';
+  const dept=(curTenant&&curTenant.name)||'集团本部';
+  if(sc==='本部门')return (t.dept||'集团本部')===dept;
+  return (t.creator||'系统管理员')===me;
+}
+function aiViewScopeChange(v){ AI_VIEW_SCOPE=(v==='auto'?null:v); render(); }
+
+/* ---- 编辑器状态：按分钟切片 ---- */
 function aiVsNew(){
-  AI_VS={name:'未命名视频',mats:[],bg:'p1',bgName:'经典深蓝',script:'',dur:0,voice:'知性女声',sub:true,zoom:100,playing:false,taskId:null,audioSynced:false,layer:'字幕'};
+  AI_VS={name:'未命名视频',mats:[],bg:'p1',bgName:'经典深蓝',script:'',slices:[],curSlice:0,dur:0,voice:'知性女声',sub:true,zoom:100,playing:false,taskId:null,audioSynced:false,layer:'字幕'};
   AI_VS_MAT_PICK=new Set(); AI_VS_MAT_GROUP='all'; AI_VS_MAT_Q=''; COURSE_EDIT=-1;
   go('aiVideoStudio');
 }
 function aiVsShortName(n){ return String(n||'').replace(/\.[^.]+$/,'').slice(0,12); }
-function aiVsBuildScript(){
-  const names=AI_VS.mats.map(m=>aiVsShortName(m.name)).join('、')||'视频素材';
-  AI_VS.script='各位同事大家好，欢迎来到本节课程。接下来我们学习《'+names+'》的核心内容。'+
-    '本段内容将围绕关键概念、操作流程与实际应用场景展开，帮助大家建立清晰的认识。'+
-    '请大家重点关注画面中标注的重点信息，并结合日常工作中的真实案例进行思考。'+
-    '讲解结束后，我们还会通过具体问题检验掌握程度，确保学以致用。';
-  AI_VS.dur=Math.max(0.5,Math.round(AI_VS.script.length/4/60*10)/10);
+function aiVsSliceType(m){ const e=crsMatExt(m); return (e==='ppt'||e==='pptx')?'PPT':(e==='pdf'?'PDF':'Word'); }
+function aiVsSliceText(m,i){
+  return '第 '+(i+1)+' 分钟：本段围绕《'+aiVsShortName(m.name)+'》的关键内容展开，重点梳理核心概念、操作流程与常见误区。'+
+    '请结合画面中的要点与日常工作中的实际案例进行理解，确保学以致用。';
+}
+function aiVsBuildSlices(){
+  const out=[]; let min=1;
+  AI_VS.mats.forEach(m=>{
+    const n=Math.min(3,Math.max(1,Math.round((m.pages||12)/18)||1));
+    for(let i=0;i<n;i++) out.push({id:'s'+(out.length+1),min:min++,matId:m.id,matName:m.name,
+      type:aiVsSliceType(m),text:aiVsSliceText(m,i),synced:false});
+  });
+  AI_VS.slices=out; AI_VS.curSlice=0; AI_VS.script=out[0]?out[0].text:''; AI_VS.dur=out.length;
   AI_VS.audioSynced=false;
 }
 function aiVsCandidates(){ return MATS.filter(m=>AI_VS_EXTS.indexOf(crsMatExt(m))>=0); }
@@ -8719,10 +8824,9 @@ function aiVsBgSrc(){
   return m?aiVsBgData(m):AI_VS_BG_DEFAULT;
 }
 
-/* ---- 文档素材选择弹窗（PDF / Word / PPT，多选） ---- */
+/* ---- 文档素材选择弹窗 ---- */
 function aiVsMatCount(gid){
-  const all=aiVsCandidates();
-  if(gid==='all')return all.length;
+  const all=aiVsCandidates(); if(gid==='all')return all.length;
   const ids=gid==='ungrouped'?['ungrouped']:matDescendants(gid);
   return all.filter(m=>ids.indexOf(m.group)>=0).length;
 }
@@ -8756,10 +8860,8 @@ function aiVsMatChipsHtml(){
 }
 function aiVsMatRender(){
   const t=$('aiVsMatTree'),l=$('aiVsMatList'),c=$('aiVsMatChips'),si=$('aiVsMatSearch');
-  if(t)t.innerHTML=aiVsMatTreeHtml();
-  if(l)l.innerHTML=aiVsMatListHtml();
-  if(c)c.innerHTML=aiVsMatChipsHtml();
-  if(si&&si.value!==AI_VS_MAT_Q)si.value=AI_VS_MAT_Q;
+  if(t)t.innerHTML=aiVsMatTreeHtml(); if(l)l.innerHTML=aiVsMatListHtml();
+  if(c)c.innerHTML=aiVsMatChipsHtml(); if(si&&si.value!==AI_VS_MAT_Q)si.value=AI_VS_MAT_Q;
 }
 function aiVsMatOpen(){ AI_VS_MAT_PICK=new Set(AI_VS.mats.map(m=>m.id)); AI_VS_MAT_GROUP='all'; AI_VS_MAT_Q=''; aiVsMatRender(); $('aiVsMatMask').classList.add('on'); }
 function aiVsMatClose(){ $('aiVsMatMask').classList.remove('on'); }
@@ -8773,10 +8875,10 @@ function aiVsMatToggle(id){
 function aiVsMatConfirm(){
   if(!AI_VS_MAT_PICK.size){ toast('请至少选择 1 份文档素材'); return; }
   AI_VS.mats=[...AI_VS_MAT_PICK].map(id=>crsMatById(id)).filter(Boolean);
-  aiVsBuildScript(); aiVsMatClose(); render();
-  toast('已选择 '+AI_VS.mats.length+' 份文档，已生成播报文案');
+  aiVsBuildSlices(); aiVsMatClose(); render();
+  toast('已选择 '+AI_VS.mats.length+' 份文档，生成 '+AI_VS.slices.length+' 个分钟切片');
 }
-function aiVsMatRemove(id){ AI_VS.mats=AI_VS.mats.filter(m=>m.id!==id); aiVsBuildScript(); render(); toast('已移除素材并重建播报文案'); }
+function aiVsMatRemove(id){ AI_VS.mats=AI_VS.mats.filter(m=>m.id!==id); aiVsBuildSlices(); render(); toast('已移除素材并重建分钟切片'); }
 function aiVsMatFilter(v){
   const sel=document.querySelector('.avs-mat-sel'), g=sel?sel.value:'all', q=(v||'').trim().toLowerCase();
   document.querySelectorAll('#aiVsMatList .avs-mat').forEach(el=>{
@@ -8784,19 +8886,16 @@ function aiVsMatFilter(v){
   });
 }
 
-/* ---- 画面背景：默认图 / 素材库图片 ---- */
-let AI_VS_BG_Q='', AI_VS_BG_GROUP='all', AI_VS_BG_TMP=null;
+/* ---- 画面背景：预置颜色 + 素材库图片（PPT 切片不用背景） ---- */
 function aiVsBgFiltered(){
   return MATS.filter(m=>m.type==='图片'&&
     (AI_VS_BG_GROUP==='all'||matDescendants(AI_VS_BG_GROUP).indexOf(m.group)>=0)&&
     (!AI_VS_BG_Q||String(m.name).toLowerCase().indexOf(AI_VS_BG_Q.toLowerCase())>=0));
 }
-/* 主弹窗：默认图 + 已选中的素材图片 */
 function aiVsBgOpen(){ aiVsBgRender(); $('aiVsBgMask').classList.add('on'); }
 function aiVsBgRender(){
   const cur=AI_VS_BG_PRESETS.find(x=>x.id===AI_VS.bg);
-  const presets=AI_VS_BG_PRESETS.map(p=>'<div class="avs-bg-item'+(AI_VS.bg===p.id?' on':'')+'" onclick="aiVsBgPick(\''+p.id+'\')"><img src="'+aiVsPresetBg(p)+'"><span>'+p.name+'</span></div>').join('');
-  $('aiVsBgPresets').innerHTML=presets;
+  $('aiVsBgPresets').innerHTML=AI_VS_BG_PRESETS.map(p=>'<div class="avs-bg-item'+(AI_VS.bg===p.id?' on':'')+'" onclick="aiVsBgPick(\''+p.id+'\')"><img src="'+aiVsPresetBg(p)+'"><span>'+p.name+'</span></div>').join('');
   const m=(typeof AI_VS.bg==='number')?MATS.find(x=>x.id===AI_VS.bg):null;
   const sec=$('aiVsBgImgSec'); if(sec)sec.style.display=m?'':'none';
   $('aiVsBgList').innerHTML=m?'<div class="avs-bg-item on"><img src="'+aiVsBgData(m)+'"><span>'+esc(m.name)+'</span><em>'+esc(matGName(m.group))+' · '+matKB(m.kb)+'</em></div>':'<div class="kb2-empty">尚未选择素材库图片，可点上方「从素材库添加」</div>';
@@ -8809,8 +8908,7 @@ function aiVsBgPick(v){
   aiVsBgRender(); aiVsRefreshFrame();
   const tip=$('aiVsLayerTip'); if(tip)tip.textContent=aiVsLayerTip();
 }
-function aiVsBgConfirm(){ aiVsBgClose(); toast('画面背景已更新：'+AI_VS.bgName); }
-/* 二级浮窗：从素材库单选图片，确定后返回主弹窗 */
+function aiVsBgConfirm(){ aiVsBgClose(); toast('画面背景已更新：'+AI_VS.bgName+'（PPT 切片仍使用文档页面）'); }
 function aiVsBgPickOpen(){
   AI_VS_BG_Q=''; AI_VS_BG_GROUP='all'; AI_VS_BG_TMP=(typeof AI_VS.bg==='number'?AI_VS.bg:null);
   const sel=$('aiVsBgGroup');
@@ -8838,7 +8936,7 @@ function aiVsBgPickConfirm(){
 function aiVsBgSearchInput(v){ AI_VS_BG_Q=(v||'').trim(); aiVsBgPickRender(); }
 function aiVsBgGroupChange(v){ AI_VS_BG_GROUP=v; const s=$('aiVsBgGroup'); if(s)s.value=v; aiVsBgPickRender(); }
 
-/* ---- 配音音色 ---- */
+/* ---- 配音 ---- */
 function aiVsVoiceOpen(){
   $('aiVsVoiceList').innerHTML=['知性女声','专业男声','活力女声','沉稳男声'].map(v=>'<label class="avs-voice-opt"><input type="radio" name="aiVsVoice" value="'+v+'"'+(AI_VS.voice===v?' checked':'')+'><span>'+v+'</span></label>').join('');
   $('aiVsVoiceMask').classList.add('on');
@@ -8850,12 +8948,22 @@ function aiVsVoiceConfirm(){
   aiVsVoiceClose(); render();
 }
 
-/* ---- 预览 / 字幕 / 图层 / 播报稿 ---- */
+/* ---- 预览：PPT 用文档页面，PDF/Word 用图片背景 ---- */
+function aiVsPptPageHtml(s){
+  return '<div class="avs-ppt"><span class="avs-ppt-tag">PPT 文档页面 · '+esc(aiVsShortName(s.matName))+'</span>'+
+    '<h4>'+esc(aiVsShortName(s.matName))+' · 第 '+s.min+' 页</h4>'+
+    '<ul><li>核心概念与关键要点</li><li>实际应用场景与操作流程</li><li>常见误区与注意事项</li></ul>'+
+    '<span class="avs-ppt-no">'+s.min+' / '+AI_VS.slices.length+'</span></div>';
+}
 function aiVsFrameHtml(){
+  const s=AI_VS.slices[AI_VS.curSlice]||null;
+  const visual=s&&s.type==='PPT'?aiVsPptPageHtml(s):'<img class="avs-bg" src="'+aiVsBgSrc()+'" alt="视频画面">';
   const sub=String(AI_VS.script||'').slice(0,42);
-  return '<img class="avs-bg" src="'+aiVsBgSrc()+'" alt="视频画面">'+
-    (AI_VS.sub&&sub?'<div class="avs-sub">'+esc(sub)+'…</div>':'')+
-    '<button class="avs-playbtn" onclick="aiVsPlay()">'+(AI_VS.playing?'❚❚':'▶')+'</button>';
+  const cur=String(Math.min(59,AI_VS.curSlice*5+1)).padStart(2,'0');
+  const total=String(Math.min(59,AI_VS.slices.length*5)).padStart(2,'0');
+  return visual+(AI_VS.sub&&sub?'<div class="avs-sub">'+esc(sub)+'…</div>':'')+
+    '<button class="avs-playbtn" onclick="aiVsPlay()">'+(AI_VS.playing?'❚❚':'▶')+'</button>'+
+    '<div class="avs-playbar"><span>▶</span><b>00:'+cur+' / 00:'+total+'</b><span class="grow"></span><span>播放预览</span></div>';
 }
 function aiVsRefreshFrame(){ const f=$('aiVsFrame'); if(f)f.innerHTML=aiVsFrameHtml(); }
 function aiVsPlay(){ AI_VS.playing=!AI_VS.playing; const b=document.querySelector('.avs-playbtn'); if(b)b.textContent=AI_VS.playing?'❚❚':'▶'; toast(AI_VS.playing?'预览播放中（演示）':'已暂停预览'); }
@@ -8865,49 +8973,98 @@ function aiVsZoom(d){
   const t=$('aiVsZoomTxt'); if(t)t.textContent=AI_VS.zoom+'%';
   const f=$('aiVsFrame'); if(f)f.style.transform='scale('+(AI_VS.zoom/100)+')';
 }
-function aiVsScriptInput(){
-  const t=$('aiVsScript'); if(!t)return;
-  const changed=(t.value!==AI_VS.script);
-  AI_VS.script=t.value;
-  AI_VS.dur=Math.max(0.5,Math.round(t.value.length/4/60*10)/10);
-  const w=t.value.length, e=$('aiVsWords'); if(e)e.textContent=w+'/5000字';
-  const d=$('aiVsDur'); if(d){const sec=Math.max(1,Math.round(w/4));d.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
-  const s=$('aiVsAudioState');
-  if(s&&changed){ AI_VS.audioSynced=false; s.textContent='文案已修改，需重新生成'; s.className='avs-audio warn'; }
-  aiVsRefreshFrame();
+
+/* ---- 分钟切片交互 ---- */
+function aiSliceTime(s){
+  const st=(Number(s.min)-1)*5, en=st+4.2;
+  const f=n=>'00:'+String(Math.floor(n)).padStart(2,'0')+'.'+String(Math.round((n%1)*1000)).padStart(3,'0');
+  return f(st)+' - '+f(en);
 }
-function aiVsSyncAudio(){
-  aiVsScriptInput(); AI_VS.audioSynced=true;
-  const s=$('aiVsAudioState'); if(s){s.textContent='✓ 已按修改内容重新生成音频与视频';s.className='avs-audio synced';}
+function aiVsSubItemHtml(s,i){
+  const editing=!!s.editOpen;
+  const body=editing
+    ? '<div class="avs-sub-editbox" onclick="event.stopPropagation()"><textarea id="aiVsSubTa'+i+'" maxlength="500" rows="2" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">'+esc(s.draft!=null?s.draft:s.text)+'</textarea>'+
+      '<div class="avs-sub-acts"><button class="btn btn-g btn-sm" onclick="event.stopPropagation();aiVsSubCancel('+i+')">取消</button>'+
+      '<button class="btn btn-p btn-sm" onclick="event.stopPropagation();aiVsSubSave('+i+')">保存</button></div></div>'
+    : '<div class="avs-subitem-text">'+esc(s.text)+'</div><button class="avs-subitem-edit" onclick="event.stopPropagation();aiVsSubEditOpen('+i+')" title="编辑字幕">✎</button>';
+  return '<div class="avs-subitem'+(i===AI_VS.curSlice?' on':'')+'" onclick="aiVsPickSlice('+i+')">'+
+    '<div class="avs-subitem-hd"><span class="avs-subitem-code">S'+String(s.min).padStart(3,'0')+'</span>'+
+    '<span class="avs-subitem-time">'+aiSliceTime(s)+'</span>'+
+    '<span class="avs-subitem-tag">'+(s.pending?'<span class="st warn">已修改</span>':(s.synced?'<span class="st ok">已重新生成</span>':'原始字幕'))+'</span></div>'+body+'</div>';
 }
-/* 修改后重新生成：基于当前文案 / TTS 轻量重生成，并同步已生成任务与素材库条目 */
-function aiVsRegen(){
-  if(!AI_VS.taskId){ toast('请先点击「首次生成视频」'); return; }
-  aiVsSyncAudio();
-  const list=aiTaskRead(), t=list.find(x=>x.id===AI_VS.taskId);
-  if(t){ t.script=AI_VS.script; t.voice=AI_VS.voice; t.dur=AI_VS.dur; t.audioSynced=true; aiTaskWrite(list); }
-  MATS.forEach(m=>{ if(m.aiTaskId===AI_VS.taskId){ m.script=AI_VS.script; m.voice=AI_VS.voice; m.durMin=AI_VS.dur; } });
-  toast('已根据修改后的内容重新生成音频与视频');
+function aiVsResizeHtml(){ return '<div class="avs-resizer" onmousedown="aiVsResizeStart(event)" title="上下拖动调整字幕列表高度"></div>'; }
+function aiVsResizeStart(e){
+  const box=$('aiVsSubListBox'); if(!box)return;
+  AI_VS_RESIZE={on:true,startY:e.clientY,startH:box.getBoundingClientRect().height};
+  document.body.style.cursor='ns-resize'; document.body.style.userSelect='none';
+  if(e&&e.preventDefault)e.preventDefault();
 }
+document.addEventListener('mousemove',function(e){
+  if(!AI_VS_RESIZE.on)return;
+  const box=$('aiVsSubListBox'); if(!box)return;
+  const shell=document.querySelector('.avs-shell');
+  const maxH=shell?Math.max(260,shell.clientHeight-90):520;
+  const h=Math.max(150,Math.min(maxH,AI_VS_RESIZE.startH+(AI_VS_RESIZE.startY-e.clientY)));
+  box.style.height=h+'px'; AI_VS_SUB_H=h;
+});
+document.addEventListener('mouseup',function(){
+  if(!AI_VS_RESIZE.on)return;
+  AI_VS_RESIZE.on=false; document.body.style.cursor=''; document.body.style.userSelect='';
+});
+function aiVsSubListHtml(){
+  if(!AI_VS.slices.length)return '<div class="avs-sublist" id="aiVsSubListBox" style="height:'+AI_VS_SUB_H+'px"><div class="avs-sublist-hd"><b>字幕列表</b><span>悬停单行可编辑</span></div><div class="avs-empty" style="padding:18px">暂无字幕，请先选择文档素材并生成视频</div></div>';
+  const n=AI_VS.slices.filter(x=>x.pending).length;
+  return '<div class="avs-sublist" id="aiVsSubListBox" style="height:'+AI_VS_SUB_H+'px">'+
+    '<div class="avs-sublist-hd"><b>字幕列表</b><span>悬停单行可编辑</span></div>'+
+    '<div class="avs-subitems">'+AI_VS.slices.map((x,i)=>aiVsSubItemHtml(x,i)).join('')+'</div>'+
+    '<div class="avs-sublist-foot"><span><b>本次修改：'+n+' 条字幕</b><em>'+(n?'保存单条仅暂存，点右上角「重新生成并保存」后生效':'修改字幕后点右上角「重新生成并保存」')+'</em></span></div></div>';
+}
+function aiVsPickSlice(i){
+  if(!AI_VS.slices[i])return;
+  AI_VS.curSlice=i; AI_VS.script=AI_VS.slices[i].text; AI_VS.audioSynced=!!AI_VS.slices[i].synced;
+  render();
+}
+function aiVsSubEditOpen(i){
+  aiVsPickSlice(i);
+  AI_VS.slices[i].editOpen=true; render();
+  setTimeout(()=>{const t=$('aiVsSubTa'+i); if(t)t.focus();},40);
+}
+function aiVsSubCancel(i){ const s=AI_VS.slices[i]; if(s){s.editOpen=false;s.draft=null;} render(); }
+function aiVsSubSave(i){
+  const s=AI_VS.slices[i], t=$('aiVsSubTa'+i); if(!s||!t)return;
+  const v=t.value.trim(); if(!v){ toast('字幕内容不能为空'); return; }
+  s.editOpen=false;
+  if(v!==s.text){ s.draft=v; s.pending=true; } else { s.draft=null; s.pending=false; }
+  render(); toast('第 '+(i+1)+' 条字幕已暂存，点右上角「重新生成并保存」后生效');
+}
+/* 右上角：提交字幕修改 → 重新合成 TTS → 保存（无修改时仅保存当前设置） */
+function aiVsRegenAndSave(){
+  const pend=AI_VS.slices.filter(x=>x.pending);
+  pend.forEach(x=>{ x.text=x.draft; x.draft=null; x.pending=false; x.editOpen=false; x.synced=true; });
+  if(pend.length){ AI_VS.script=AI_VS.slices[AI_VS.curSlice].text; AI_VS.audioSynced=true; }
+  aiVsSavePreview(true);
+  render();
+  toast(pend.length?('已重新生成并保存 '+pend.length+' 条字幕'):'已保存当前设置（暂无字幕修改）');
+}
+function aiVsScriptInput(){ /* 字幕列表内联编辑，不再有独立播报输入框 */ }
 function aiVsLayerTip(){
-  if(AI_VS.layer==='字幕')return '字幕内容取自下方播报内容，开启后显示在画面下方；生成时同步烧录进视频。';
-  if(AI_VS.layer==='画面')return '视频背景为固定图片（当前：'+AI_VS.bgName+'）。点击本图层可设置默认图或从素材库选择图片。';
-  return 'TTS 语音播报音色：'+AI_VS.voice+'。点击本图层可更换音色；修改播报文案后请点「根据修改内容重新生成」。';
+  if(AI_VS.layer==='字幕')return AI_VS.taskId?'字幕取自生成后的分钟切片，逐条编辑后点右上角「重新生成并保存」生效。':'生成视频后才会输出字幕，届时可逐条修改。';
+  if(AI_VS.layer==='画面')return 'PDF / Word 切片使用图片背景（当前：'+AI_VS.bgName+'）；PPT 切片直接使用文档页面，不受此背景影响。';
+  return 'TTS 语音播报音色：'+AI_VS.voice+'。修改字幕后点右上角「重新生成并保存」重新合成。';
 }
 function aiVsPickLayer(n){
+  if(n==='字幕'&&!AI_VS.taskId){ toast('生成视频后才会输出字幕，届时可逐条修改'); return; }
   AI_VS.layer=n;
   document.querySelectorAll('.avs-layer').forEach(el=>el.classList.toggle('on',el.dataset.n===n));
   const t=$('aiVsLayerTip'); if(t)t.textContent=aiVsLayerTip();
-  if(n==='画面')aiVsBgOpen();
-  if(n==='配音')aiVsVoiceOpen();
-  if(n==='字幕')aiVsToggleSub();
+  if(n==='画面')aiVsBgOpen(); if(n==='配音')aiVsVoiceOpen(); if(n==='字幕')aiVsToggleSub();
 }
 function aiVsRename(){ const v=prompt('视频名称',AI_VS.name); if(v&&v.trim()){AI_VS.name=v.trim().slice(0,50);const t=$('aiVsTitleText');if(t)t.textContent=AI_VS.name;} }
 
 /* ---- 生成配置 / 提交 ---- */
 function aiVsGenOpen(){
   if(!AI_VS.mats.length){ toast('请先从素材库选择 PDF / Word / PPT 文档'); return; }
-  if(!AI_VS.script){ toast('请先生成播报文案'); return; }
+  if(!AI_VS.slices.length){ toast('请先生成分钟切片'); return; }
   aiVsScriptInput();
   const title=$('aiVsGenTitle'); if(title)title.textContent='首次生成视频';
   const nm=$('aiVsGenName'); if(nm)nm.value=AI_VS.name==='未命名视频'?(aiVsShortName(AI_VS.mats[0].name)+'（AI视频讲解）'):AI_VS.name;
@@ -8918,87 +9075,95 @@ function aiVsGenClose(){ $('aiVsGenMask').classList.remove('on'); }
 function aiVsGenSubmit(){
   const nameEl=$('aiVsGenName'), name=(nameEl&&nameEl.value||'').trim();
   if(!name){ toast('请填写视频名称'); if(nameEl)nameEl.focus(); return; }
-  AI_VS.name=name;
-  AI_VS.voice=($('aiVsGenVoice')||{}).value||'知性女声';
+  AI_VS.name=name; AI_VS.voice=($('aiVsGenVoice')||{}).value||'知性女声';
   aiVsScriptInput();
-  const task={id:'av'+Date.now(),name,createdAt:Date.now(),durMs:60000,
-    mats:AI_VS.mats.map(m=>m.name+'.'+crsMatExt(m)),dur:AI_VS.dur,voice:AI_VS.voice,
-    bg:AI_VS.bg,bgName:AI_VS.bgName,script:AI_VS.script,audioSynced:AI_VS.audioSynced,
+  /* 后端返回预估生成时间（demo：按切片数模拟） */
+  const estimate=40000+AI_VS.slices.length*8000;
+  const task={id:'av'+Date.now(),name,createdAt:Date.now(),estimate,completed:false,
+    creator:(cur&&cur.acct&&cur.acct.name)||'系统管理员',dept:(curTenant&&curTenant.name)||'集团本部',
+    mats:AI_VS.mats.map(m=>m.name+'.'+crsMatExt(m)),matsFull:JSON.parse(JSON.stringify(AI_VS.mats)),dur:AI_VS.dur,voice:AI_VS.voice,
+    bg:AI_VS.bg,bgName:AI_VS.bgName,slices:JSON.parse(JSON.stringify(AI_VS.slices)),
+    script:AI_VS.script,audioSynced:AI_VS.audioSynced,
     chapters:[{title:'01 AI生成视频讲解',dur:String(AI_VS.dur),text:AI_VS.script}],saved:false};
   const list=aiTaskRead(); list.unshift(task); aiTaskWrite(list);
-  aiVsGenClose();
-  toast('已提交后台生成，可在课程管理「生成任务」查看进度');
+  aiVsGenClose(); toast('已提交后台生成，预估 '+Math.round(estimate/1000)+' 秒，可在课程管理「生成任务」查看进度');
   go('aiVideoTasks');
 }
 
-/* ---- 编辑器页面：去掉左侧工具条与时间轴 ---- */
+/* ---- 编辑器页面 ---- */
 function pgAiVideoStudio(){
-  const S=[];
-  S.push('<div class="page-head ph-fix"><h1>'+(AI_VS.taskId?'视频预览与编辑':'AI生成视频课程')+'</h1><span class="desc">'+(AI_VS.taskId?'修改播报文案与 TTS 后保存，可在素材管理中查看':'文档文字稿 → TTS 语音播报 → 图片背景视频')+'</span><div class="btns">'+
+  const S=[], sl=AI_VS.slices.length, cs=AI_VS.slices[AI_VS.curSlice];
+  S.push('<div class="page-head ph-fix"><h1>'+(AI_VS.taskId?'视频预览与编辑':'AI生成视频课程')+'</h1><span class="desc">'+(AI_VS.taskId?'按分钟修改文案与 TTS 后保存':'文档素材 → 分钟切片 → TTS 语音 → 视频')+'</span><div class="btns">'+
     '<button class="btn btn-g" onclick="go(\'courses\')">'+icon('back',13)+'返回课程管理</button>'+
-    (AI_VS.taskId?'<button class="btn btn-p btn-ai" onclick="aiVsSavePreview()">保存修改</button>':'')+'</div></div>');
+    (AI_VS.taskId?'<button class="btn btn-p btn-ai" onclick="aiVsRegenAndSave()" title="提交字幕修改，重新合成 TTS 并保存">'+icon('refresh',13)+'重新生成并保存</button>':'')+
+    (AI_VS.taskId?'':'<button class="btn btn-p btn-ai" onclick="aiVsGenOpen()">'+icon('spark',13)+'首次生成视频</button>')+'</div></div>');
   S.push('<div class="ai-tip">'+icon('spark',14)+'<span>当前视频：<b id="aiVsTitleText">'+esc(AI_VS.name)+'</b></span>'+
     '<span class="lk" onclick="aiVsRename()" style="font-size:11.5px">重命名</span><span class="grow"></span>'+
-    '<span>背景：'+esc(AI_VS.bgName)+' · 音色：'+esc(AI_VS.voice)+' · 预计 '+AI_VS.dur+' 分钟</span></div>');
+    '<span>'+(AI_VS.taskId?sl+' 分钟':'素材 '+AI_VS.mats.length+' 份 · 预计 '+sl+' 分钟')+' · 音色：'+esc(AI_VS.voice)+' · 背景：'+esc(AI_VS.bgName)+'</span></div>');
   S.push('<div class="avs-shell"><div class="avs-grid avs-grid-3">');
   const gs=[...new Set(AI_VS.mats.map(m=>matGName(m.group)))];
+  const matsEmptyHtml=AI_VS.taskId
+    ? '<div class="avs-empty">'+icon('cloud',26)+'<span>该生成任务未记录素材信息<br>可返回生成任务列表查看任务详情</span></div>'
+    : '<div class="avs-empty">'+icon('cloud',26)+'<span>暂未添加文档素材<br>点击下方按钮选择 PDF / Word / PPT</span></div>';
   const matsHtml=AI_VS.mats.length?AI_VS.mats.map(m=>{
-    const ext=crsMatExt(m), cls=(ext==='ppt'||ext==='pptx')?'ppt':(ext==='doc'||ext==='docx'?'doc':'');
-    return '<div class="avs-mat" data-g="'+esc(matGName(m.group))+'" data-n="'+esc(m.name.toLowerCase())+'">'+
+    const ext=crsMatExt(m)||'pdf', cls=(ext==='ppt'||ext==='pptx')?'ppt':(ext==='doc'||ext==='docx'?'doc':'');
+    const meta=[(m.pages?m.pages+'页':''),(m.kb!=null?matKB(m.kb):''),(m.up||'')].filter(Boolean).join(' · ');
+    return '<div class="avs-mat" data-g="'+esc(matGName(m.group))+'" data-n="'+esc(String(m.name).toLowerCase())+'">'+
       '<div class="avs-mat-thumb '+cls+'"><span>'+esc(ext.toUpperCase())+'</span></div>'+
-      '<div class="avs-mat-bd"><div class="avs-mat-nm">'+esc(m.name)+'</div><div class="avs-mat-meta">'+(m.pages?m.pages+'页 · ':'')+matKB(m.kb)+'</div></div>'+
-      '<span class="avs-mat-x" onclick="aiVsMatRemove('+m.id+')" title="移除">✕</span></div>';
-  }).join(''):'<div class="avs-empty">'+icon('cloud',26)+'<span>暂未添加文档素材<br>点击下方按钮选择 PDF / Word / PPT</span></div>';
+      '<div class="avs-mat-bd"><div class="avs-mat-nm">'+esc(m.name)+'</div><div class="avs-mat-meta">'+esc(meta||'生成时选中')+'</div></div>'+
+      (AI_VS.taskId?'':'<span class="avs-mat-x" onclick="aiVsMatRemove('+m.id+')" title="移除">✕</span>')+'</div>';
+  }).join(''):matsEmptyHtml;
   S.push('<div class="avs-panel"><div class="avs-p-hd">素材<span class="sub">PDF / Word / PPT</span></div>'+
     '<div class="avs-mat-search">'+icon('search')+'<input placeholder="搜索素材名称" oninput="aiVsMatFilter(this.value)"></div>'+
     '<select class="avs-mat-sel" onchange="aiVsMatFilter((document.querySelector(\'.avs-mat-search input\')||{}).value||\'\')"><option value="all">全部分组</option>'+gs.map(g=>'<option>'+esc(g)+'</option>').join('')+'</select>'+
     '<div class="avs-mat-list" id="aiVsMatList">'+matsHtml+'</div>'+
-    '<button class="avs-mat-add" onclick="aiVsMatOpen()">'+icon('plus',13)+'从素材库添加</button></div>');
-  S.push('<div class="avs-panel"><div class="avs-stage"><div class="avs-frame" id="aiVsFrame">'+aiVsFrameHtml()+'</div>'+
-    '<div class="avs-zoom"><button onclick="aiVsZoom(-10)">−</button><b id="aiVsZoomTxt">'+AI_VS.zoom+'%</b><button onclick="aiVsZoom(10)">＋</button></div></div>'+
-    '<div class="avs-tools"><span class="avs-switch'+(AI_VS.sub?' on':'')+'" id="aiVsSubSw" onclick="aiVsToggleSub()"><i></i>字幕</span>'+
-    '<span id="aiVsAudioState" class="avs-audio'+(AI_VS.audioSynced?' synced':' warn')+'">'+(AI_VS.audioSynced?'✓ 已按修改内容重新生成':'音频待合成')+'</span>'+
-    '<div class="avs-gen-box">'+
-    '<button class="btn btn-p btn-ai" onclick="aiVsGenOpen()"'+(AI_VS.taskId?' disabled title="当前视频已生成，请使用重新生成"':'')+'>'+icon('spark',13)+'首次生成视频</button>'+
-    '<button class="btn btn-g" onclick="aiVsRegen()"'+(AI_VS.taskId?'':' disabled title="请先首次生成视频"')+'>'+icon('refresh',13)+'根据修改内容重新生成</button></div></div>'+
-    '<div class="avs-script"><div class="avs-script-hd"><b>播报内容（字幕）</b><span id="aiVsWords">'+AI_VS.script.length+'/5000字</span>'+
-    '<span class="grow"></span><span id="aiVsDur">00:00</span></div>'+
-    '<textarea id="aiVsScript" maxlength="5000" placeholder="请输入播报内容" oninput="aiVsScriptInput()">'+esc(AI_VS.script)+'</textarea></div></div>');
-  const layers=[['字幕','list','字幕显示 · '+(AI_VS.sub?'已开启':'已关闭')],['画面','screen','背景图 · '+AI_VS.bgName],['配音','spark','TTS 音色 · '+AI_VS.voice]];
+    (AI_VS.taskId?'<div class="avs-mat-readonly">已生成视频，素材仅供查看，不可增删改</div>':'<button class="avs-mat-add" onclick="aiVsMatOpen()">'+icon('plus',13)+'从素材库添加</button>')+'</div>');
+  if(AI_VS.taskId){
+    S.push('<div class="avs-panel"><div class="avs-stage"><div class="avs-frame" id="aiVsFrame">'+aiVsFrameHtml()+'</div>'+
+      '<div class="avs-zoom"><button onclick="aiVsZoom(-10)">−</button><b id="aiVsZoomTxt">'+AI_VS.zoom+'%</b><button onclick="aiVsZoom(10)">＋</button></div></div>'+
+      '<div id="aiVsSubWrap">'+aiVsResizeHtml()+aiVsSubListHtml()+'</div></div>');
+  }else{
+    const ready=AI_VS.mats.length>0;
+    S.push('<div class="avs-panel"><div class="avs-stage avs-stage-idle"><div class="avs-idle">'+
+      '<div class="avs-idle-ic">'+icon(ready?'spark':'cloud',26)+'</div>'+
+      '<b>'+(ready?'素材已就绪，等待生成视频':'请先添加文档素材')+'</b>'+
+      '<span>'+(ready?'点击右上角「首次生成视频」开始生成，生成在后台进行；完成后进入预览与编辑，可逐条修改字幕并重新生成。':'在左侧点「从素材库添加」，选择 PDF / Word / PPT 文档后点击右上角「首次生成视频」。')+'</span>'+
+      '<div class="avs-flow">'+['文字稿提取','TTS 语音合成','视频画面合成'].map((t,i)=>'<span><i>'+(i+1)+'</i>'+t+'</span>').join('')+'</div>'+
+      '<em>生成完成前不显示字幕，字幕在生成后按分钟切片输出</em>'+
+      '</div></div></div>');
+  }
+  const layers=[['字幕','list',(AI_VS.taskId?'字幕显示 · '+(AI_VS.sub?'已开启':'已关闭'):'生成后可编辑')],['画面','screen',(cs&&cs.type==='PPT'?'PPT 页面（不受背景影响）':'图片背景 · '+AI_VS.bgName)],['配音','spark','TTS 音色 · '+AI_VS.voice]];
   S.push('<div class="avs-panel"><div class="avs-p-hd">图层<span class="sub">3 项</span></div>'+
     '<div class="avs-layer-list">'+layers.map(l=>'<div class="avs-layer'+(AI_VS.layer===l[0]?' on':'')+'" data-n="'+l[0]+'" onclick="aiVsPickLayer(\''+l[0]+'\')">'+
     '<div class="avs-layer-t"><span class="ic">'+icon(l[1])+'</span>'+l[0]+'<span class="dot">● 已启用</span></div><div class="avs-layer-d">'+esc(l[2])+'</div></div>').join('')+'</div>'+
-    '<div class="avs-layer-tip" id="aiVsLayerTip">'+aiVsLayerTip()+'</div></div>');
+    '</div>');
   S.push('</div></div>');
   return S.join('');
 }
-function initAiVideoStudio(){
-  const t=$('aiVsScript'); if(!t)return;
-  const w=t.value.length, e=$('aiVsWords'); if(e)e.textContent=w+'/5000字';
-  const d=$('aiVsDur'); if(d){const sec=Math.max(1,Math.round(w/4));d.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
-}
+function initAiVideoStudio(){ /* 字幕列表由 pgAiVideoStudio 直接渲染 */ }
 
-/* ---- 生成任务列表 ---- */
+/* ---- 生成任务列表：按角色权限过滤 ---- */
 function pgAiVideoTasks(){
-  const list=aiTaskRead();
-  const head='<div class="page-head"><h1>AI生成任务</h1><span class="desc">提交后在后台继续执行，离开页面也会自动推进进度</span><div class="btns">'+
+  const all=aiTaskRead(), list=all.filter(aiTaskVisible), sc=aiTaskScope();
+  const head='<div class="page-head"><h1>AI生成任务</h1><span class="desc">按角色权限显示 · 进度按后端预估时间推进，未完成最多 90%</span><div class="btns">'+
     '<button class="btn btn-g" onclick="go(\'courses\')">'+icon('back',13)+'返回课程管理</button>'+
     '<button class="btn btn-p btn-ai" onclick="aiVsNew()">'+icon('spark',13)+'AI生成视频课程</button></div></div>';
-  const tip='<div class="ai-tip">'+icon('spark',14)+'<span><b>生成流程：</b>文字稿提取 → TTS 语音播报合成 → 图片背景视频渲染。完成后可查看预览、修改文案与 TTS，保存为素材后在素材管理中查看并创建课程。</span></div>';
-  const body=list.length?'<div class="avt-list">'+list.map(aiTaskCardHtml).join('')+'</div>':
-    '<div class="avt-empty"><div class="ic">◌</div>暂无生成任务，点击右上角「AI生成视频课程」开始创建</div>';
+  const tip='<div class="ai-tip">'+icon('spark',14)+'<span>当前可看：<b>'+sc+'</b>（由角色权限决定）· 共 '+list.length+' / '+all.length+' 条</span><span class="grow"></span>'+
+    '<span>演示切换视角：<select class="perm-sel" onchange="aiViewScopeChange(this.value)">'+[['auto','跟随角色'],['全组织','全组织'],['本部门','本部门'],['本人','本人']].map(o=>'<option value="'+o[0]+'"'+((AI_VIEW_SCOPE||'auto')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></span></div>';
+  const body=list.length?'<div class="avt-list">'+list.map(t=>aiTaskCardHtml(t,all.indexOf(t))).join('')+'</div>':
+    '<div class="avt-empty"><div class="ic">◌</div>当前权限范围内暂无生成任务，点击右上角「AI生成视频课程」开始创建</div>';
   return head+tip+body;
 }
 function aiTaskCardHtml(t,i){
-  const p=aiTaskPct(t), done=p>=100, left=Math.ceil(Math.max(0,100-p)/100*Number(t.durMs||60000)/1000);
+  const p=aiTaskPct(t), done=p>=100, est=Number(t.estimate||60000), left=done?0:Math.ceil(Math.max(0,90-p)/90*est/1000);
   const doneOps='<button class="btn btn-g btn-sm" onclick="aiTaskPreview('+i+')">查看预览效果</button>'+
     (t.saved?'<button class="btn btn-g btn-sm" onclick="go(\'knowledge\')">查看素材库</button>':'<button class="btn btn-g btn-sm" onclick="aiTaskSave('+i+')">保存为素材</button>')+
     '<button class="btn btn-p btn-sm" onclick="aiTaskToCourse('+i+')">创建课程</button>';
   return '<div class="avt-card'+(done?' done':'')+'" id="avtCard'+i+'">'+
     '<div class="avt-hd"><span class="nm">'+esc(t.name)+'</span>'+ST(done?'生成完成':'生成中',done?OK:WARN)+
-    '<span class="grow"></span><span style="font-size:11px;color:var(--t3)">提交于 '+aiTaskTime(t.createdAt)+'</span></div>'+
-    '<div class="avt-meta"><span>素材：<b>'+esc((t.mats||[]).join('、'))+'</b></span><span>背景：<b>'+esc(t.bgName||'经典深蓝')+'</b></span>'+
-    '<span>配音：<b>'+esc(t.voice||'—')+'</b></span><span>时长：<b>约 '+t.dur+' 分钟</b></span></div>'+
+    '<span class="grow"></span><span style="font-size:11px;color:var(--t3)">'+esc(t.creator||'系统管理员')+' · '+esc(t.dept||'集团本部')+' · 提交于 '+aiTaskTime(t.createdAt)+'</span></div>'+
+    '<div class="avt-meta"><span>素材：<b>'+esc((t.mats||[]).join('、'))+'</b></span><span>切片：<b>'+((t.slices||[]).length||t.dur||0)+' 分钟</b></span>'+
+    '<span>后端预估：<b>'+Math.round(est/1000)+' 秒</b></span><span>背景：<b>'+esc(t.bgName||'经典深蓝')+'</b></span><span>配音：<b>'+esc(t.voice||'—')+'</b></span></div>'+
     '<div class="avt-prog"><div class="avt-bar'+(done?' done':'')+'"><i style="width:'+p+'%"></i></div><span class="avt-pct">'+p+'%</span></div>'+
     '<div class="avt-foot"><span class="stage" id="avtStage'+i+'">'+(done?'<b>视频已就绪，可查看预览、保存为素材或创建课程</b>':'当前阶段：<b>'+aiTaskStage(p)+'</b> · 预计剩余 '+left+' 秒')+'</span><span class="grow"></span>'+
     (done?doneOps:'<button class="btn btn-g btn-sm" onclick="toast(\'后台生成中，可离开页面，稍后回来查看\')">后台生成中</button>'+
@@ -9014,38 +9179,58 @@ function aiTaskTick(){
     const p=aiTaskPct(t), done=p>=100, card=document.getElementById('avtCard'+i);
     if(!card)return;
     const fill=card.querySelector('.avt-bar i'), pct=card.querySelector('.avt-pct'), st=document.getElementById('avtStage'+i);
-    if(fill)fill.style.width=p+'%';
-    if(pct)pct.textContent=p+'%';
-    if(st)st.innerHTML=done?'<b>视频已就绪，可查看预览、保存为素材或创建课程</b>':'当前阶段：<b>'+aiTaskStage(p)+'</b> · 预计剩余 '+Math.ceil(Math.max(0,100-p)/100*Number(t.durMs||60000)/1000)+' 秒';
+    const est=Number(t.estimate||60000);
+    if(fill)fill.style.width=p+'%'; if(pct)pct.textContent=p+'%';
+    if(st)st.innerHTML=done?'<b>视频已就绪，可查看预览、保存为素材或创建课程</b>':'当前阶段：<b>'+aiTaskStage(p)+'</b> · 预计剩余 '+Math.ceil(Math.max(0,90-p)/90*est/1000)+' 秒';
     if(done&&!card.classList.contains('done'))needRender=true;
   });
   if(needRender)render();
 }
 function aiTaskFinish(i){
   const list=aiTaskRead(), t=list[i]; if(!t)return;
-  t.createdAt=Date.now()-Number(t.durMs||60000)-1000; aiTaskWrite(list); render(); toast('演示：视频已生成完成');
+  t.completed=true; aiTaskWrite(list); render(); toast('演示：后端已返回完成信号');
 }
 function aiTaskDel(i){
   matAsk('删除生成任务','删除后该任务及其生成进度将不可恢复，确认删除？',()=>{
     const list=aiTaskRead(); if(!list[i])return; list.splice(i,1); aiTaskWrite(list); render(); toast('已删除生成任务');
   });
 }
+/* 还原生成时选中的素材：优先用任务里的完整素材快照；旧任务只有文件名时按名称回查素材库 */
+function aiVsTaskMats(t){
+  const full=Array.isArray(t&&t.matsFull)?t.matsFull:[];
+  if(full.length) return JSON.parse(JSON.stringify(full));
+  const names=Array.isArray(t&&t.mats)?t.mats:[];
+  return names.map(n=>{
+    const raw=String(n||'').trim(); if(!raw)return null;
+    const nm=raw.replace(/\.(pdf|docx?|pptx?|txt)$/i,'');
+    const hit=MATS.find(m=>m.name===nm);
+    if(hit) return JSON.parse(JSON.stringify(hit));
+    const ext=((raw.match(/\.(pdf|docx?|pptx?)$/i)||[])[1]||'pdf').toLowerCase();
+    return {id:0,name:nm,type:'文档',ext,group:'ungrouped',kb:null,pages:null};
+  }).filter(Boolean);
+}
 function aiTaskPreview(i){
   const list=aiTaskRead(), t=list[i]; if(!t)return;
-  AI_VS={name:t.name,mats:[],bg:t.bg||'p1',bgName:t.bgName||'经典深蓝',script:t.script||((t.chapters||[])[0]||{}).text||'',
-    dur:t.dur||0,voice:t.voice||'知性女声',sub:true,zoom:100,playing:false,taskId:t.id,audioSynced:!!t.audioSynced,layer:'字幕'};
+  const slices=JSON.parse(JSON.stringify(t.slices||[]));
+  const mats=aiVsTaskMats(t);
+  if(!(Array.isArray(t.matsFull)&&t.matsFull.length)&&mats.length){ t.matsFull=mats; aiTaskWrite(list); }
+  AI_VS={name:t.name,mats,bg:t.bg||'p1',bgName:t.bgName||'经典深蓝',script:t.script||((t.chapters||[])[0]||{}).text||'',
+    slices,curSlice:0,dur:t.dur||slices.length,voice:t.voice||'知性女声',sub:true,zoom:100,playing:false,
+    taskId:t.id,audioSynced:!!t.audioSynced,layer:'字幕'};
   COURSE_EDIT=-1; go('aiVideoStudio');
 }
-function aiVsSavePreview(){
+function aiVsSavePreview(silent){
   const list=aiTaskRead(), t=list.find(x=>x.id===AI_VS.taskId);
   if(!t){ toast('生成任务不存在，无法保存'); return; }
   aiVsScriptInput();
   t.name=AI_VS.name; t.script=AI_VS.script; t.voice=AI_VS.voice; t.bg=AI_VS.bg;
   t.bgName=AI_VS.bgName; t.dur=AI_VS.dur; t.audioSynced=AI_VS.audioSynced;
+  t.slices=JSON.parse(JSON.stringify(AI_VS.slices));
+  if(AI_VS.mats.length)t.matsFull=JSON.parse(JSON.stringify(AI_VS.mats));
   if(t.chapters&&t.chapters[0])t.chapters[0].text=t.script;
   aiTaskWrite(list);
-  MATS.forEach(m=>{ if(m.aiTaskId===t.id){ m.name=t.name; m.script=t.script; m.voice=t.voice; m.bg=t.bg; m.bgName=t.bgName; m.durMin=t.dur; } });
-  toast('已保存修改，可在素材管理中查看');
+  MATS.forEach(m=>{ if(m.aiTaskId===t.id){ m.name=t.name; m.script=t.script; m.voice=t.voice; m.bg=t.bg; m.bgName=t.bgName; m.durMin=t.dur; m.slices=t.slices; } });
+  if(!silent)toast('已保存修改，可在素材管理中查看');
 }
 function aiTaskSave(i){
   const list=aiTaskRead(), t=list[i]; if(!t)return;
@@ -9053,7 +9238,7 @@ function aiTaskSave(i){
   const id=Math.max(0,...MATS.map(x=>Number(x.id)||0))+1;
   MATS.unshift({id,name:t.name,type:'视频',ext:'mp4',group:'ungrouped',kb:Math.max(2048,Math.round((t.dur||1)*1024*30)),
     durMin:t.dur,up:'AI生成',time:crsNow(),aiVideo:true,aiTaskId:t.id,bg:t.bg||'p1',bgName:t.bgName||'经典深蓝',
-    script:t.script||'',voice:t.voice||''});
+    script:t.script||'',voice:t.voice||'',slices:JSON.parse(JSON.stringify(t.slices||[]))});
   t.saved=true; aiTaskWrite(list);
   try{
     const key='cj_ai_video_mats', arr=JSON.parse(localStorage.getItem(key)||'[]');
@@ -9068,7 +9253,6 @@ function aiTaskToCourse(i){
     dur:String(t.dur||''),chapterTitle:'01 AI生成视频讲解'};
   COURSE_EDIT=-1; go('courseNew');
 }
-/* 素材管理卡片上的「生成课程」入口 */
 function matAiToCourse(id){
   const m=MATS.find(x=>x.id===id); if(!m)return;
   COURSE_PRESET={name:m.name,file:String(m.name).replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,'')+'_AI生成视频.mp4',
